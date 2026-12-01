@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to export Slack to Excel | Channel Export</title>
+  <meta name="description" content="Slack has no native Excel export. Save any channel, DM, or thread you can see as CSV and open it in Excel or Google Sheets. Free, with no admin rights.">
+  <link rel="canonical" href="https://channelexport.app/export-slack-to-excel">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#2335d8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Channel Export">
+  <meta property="og:url" content="https://channelexport.app/export-slack-to-excel">
+  <meta property="og:title" content="How to export Slack to Excel">
+  <meta property="og:description" content="Slack has no native Excel export. Save any channel, DM, or thread you can see as CSV and open it in Excel or Google Sheets. Free, with no admin rights.">
+  <meta property="og:image" content="https://channelexport.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Channel Export: save Slack conversations to your computer. Nobody else gets a copy.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to export Slack to Excel">
+  <meta name="twitter:description" content="Slack has no native Excel export. Save any channel, DM, or thread you can see as CSV and open it in Excel or Google Sheets. Free, with no admin rights.">
+  <meta name="twitter:image" content="https://channelexport.app/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "How to export Slack to Excel",
+      "description": "Slack has no native Excel export. Save any channel, DM, or thread you can see as CSV and open it in Excel or Google Sheets. Free, with no admin rights.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "text": "Add Channel Export to Chrome."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "text": "Open the channel, DM, group DM, or thread at app.slack.com in Chrome."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "text": "Click Export and choose CSV. Pick a date range and whether to include thread replies, then save."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "text": "In Excel, choose Data > From Text/CSV and set the file origin to UTF-8 so emoji and accents display. Then save the sheet as an Excel workbook if you need .xlsx."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I export Slack to Excel without admin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Slack's built-in export is only for workspace owners and admins, and it produces a ZIP of JSON. If you can open a channel, DM, group DM, or thread, Channel Export can save it as CSV for Excel. Nothing gets installed in your workspace."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it include threads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when you include them. Export a single thread, or export a channel and choose whether to include thread replies. Each message is its own row. In the CSV example on this site, replies are marked in the is_reply column. CSV is free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Markdown and CSV are free, with no message limits and no account. Opening the CSV in Excel, Google Sheets, or Numbers does not require a purchase. Full export is a single $7 payment, not a subscription. It adds HTML, PDF, files and images, and exporting several conversations at once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The export runs in your browser, using your own Slack sign-in. We have no server that receives your messages. The file saves to your Downloads folder, and the extension collects no analytics or usage data. The Slack export viewer also reads a JSON export in your browser and does not upload it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get an .xlsx file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The free export is CSV, one row per message. Open it in Excel and use Save As, then choose Excel Workbook, to keep an .xlsx file. Slack's own export is a ZIP of JSON, which the Slack export viewer can turn into CSV."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="30" height="30" alt="">
+        Channel Export
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-optional" href="/privacy">Privacy</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero guide-hero">
+      <div class="wrap">
+        <h1>How to export Slack to Excel</h1>
+        <div class="hero-row">
+          <p class="lede">Slack has no native Excel export. The file workspace owners and admins can download is JSON, and on Free and Pro it covers public channels. The fastest path is CSV. Channel Export saves any channel, DM, group DM, or thread you can already open to CSV for free, and that file opens in Excel, Google Sheets, and Numbers.</p>
+          <div class="hero-actions">
+            <a class="button button-manila" href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih" data-cws-link>Add to Chrome, free</a>
+            <span class="hero-note">For Slack in Chrome, at app.slack.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="steps" aria-labelledby="steps-title">
+      <div class="wrap guide-copy">
+        <h2 id="steps-title">Steps</h2>
+        <ol class="steps">
+          <li>Add Channel Export to Chrome.</li>
+          <li>Open the channel, DM, group DM, or thread at app.slack.com in Chrome.</li>
+          <li>Click Export and choose CSV. Pick a date range and whether to include thread replies, then save.</li>
+          <li>In Excel, choose Data &gt; From Text/CSV and set the file origin to UTF-8 so emoji and accents display. Then save the sheet as an Excel workbook if you need .xlsx.</li>
+        </ol>
+
+        <h2 id="slack-export-title">What Slack exports</h2>
+        <div class="prose">
+          <p>Nothing on a channel, a DM, or a thread saves the conversation as an Excel workbook. Slack's own export is for workspace owners and admins, from workspace settings, under Import/Export. The download is a ZIP of JSON, one file per day of a channel. The steps are in Slack's <a href="https://slack.com/help/articles/201658943-Export-your-workspace-data">Export your workspace data</a>.</p>
+          <p>On Free and Pro plans, that export only includes public channels. Private channels and direct messages are left out. Including them takes a Business+ or Enterprise Grid workspace, and an owner or admin still has to run the export. A regular member cannot start it. Pasting into a sheet only catches messages already loaded on screen, and thread replies you have not opened are easy to miss.</p>
+        </div>
+
+        <h2 id="csv-title">Export a channel, DM, or thread to CSV</h2>
+        <div class="prose">
+          <p>Channel Export is a Chrome extension. Install it from the <a href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih">Chrome Web Store</a>, open the conversation at <a href="https://app.slack.com">app.slack.com</a> in Chrome, and choose CSV. Click Export in the channel header or in the thread panel, or pick the conversation from the extension's toolbar popup. The file saves to your Downloads folder. <a href="/export-slack-channel-to-csv">How to export a Slack channel to CSV</a> covers the same export.</p>
+          <p>CSV is free, with no message limits and no account. You can export a channel, a private channel you're a member of, a 1:1 DM, a group DM, or a single thread. You can export all time, the last 30 days, or your own start and end dates, and you can choose whether to include thread replies.</p>
+          <p>The export runs in your browser, using your own Slack sign-in. You do not need admin rights for conversations you can see, and nothing gets installed in your workspace. It never posts, edits, or deletes anything. We have no server that receives your messages. The extension collects no analytics or usage data. The <a href="/privacy">privacy policy</a> has the details. You get the same history Slack shows you. On paid plans that's usually everything. On the <a href="/save-slack-messages-free-plan">free plan</a>, Slack only shows the last 90 days, so older messages can't be reached. The extension does not run inside the Slack desktop app. Open <a href="https://app.slack.com">app.slack.com</a> in Chrome and export from there.</p>
+        </div>
+
+        <h2 id="excel-title">Open the CSV in Excel</h2>
+        <div class="prose">
+          <p>The download is a <code>.csv</code> file, one row per message. To keep an <code>.xlsx</code> workbook, open the CSV and use Save As, then choose Excel Workbook (<code>.xlsx</code>).</p>
+          <p>Double-clicking the CSV often opens it. On Windows, Excel sometimes guesses the wrong encoding, and emoji or accented names turn into stray characters. On the Data tab, choose From Text/CSV, pick the file, and set File Origin to 65001: Unicode (UTF-8). The delimiter is Comma. Then Load. In current Microsoft 365 the same command is Data, Get Data, From File, From Text/CSV.</p>
+          <p>The CSV example on the home page is one row per message. The columns that picture shows are <code>local_time</code>, <code>author</code>, <code>text</code>, <code>is_reply</code>, and <code>reactions</code>. Its caption says the picture shows five of thirteen columns. <code>local_time</code> is the message time, year-month-day then the clock time, such as 2026-09-29 09:12. <code>author</code> is who sent it. <code>text</code> is the message. <code>is_reply</code> is true or false. <code>reactions</code> lists emoji on that message, such as <code>:+1: 4</code>.</p>
+        </div>
+
+        <h2 id="filter-title">Filter by date or person, and count messages</h2>
+        <div class="prose">
+          <p>You can limit the file before you download it. In the export form, choose all time, the last 30 days, or your own start and end dates, and choose whether to include thread replies.</p>
+          <p>In Excel, turn on filters with Data &gt; Filter. Filter <code>author</code> to one person, or to a few people. Filter <code>local_time</code> for one day or a stretch of days. The example writes the date first, so a text filter on the start of the value works: 2026-09-29 keeps that day.</p>
+          <p>To count messages per person, insert a pivot table (Insert &gt; PivotTable). Put <code>author</code> in Rows and a count of <code>text</code> in Values. Each row is one message, so a reply counts when you included thread replies. Filter <code>is_reply</code> to false first if you only want messages posted in the channel.</p>
+        </div>
+
+        <h2 id="sheets-title">Google Sheets and Numbers</h2>
+        <div class="prose">
+          <p>Google Sheets imports the same CSV. Choose File &gt; Import &gt; Upload, pick the file, and set the separator to Comma. Sheets reads UTF-8, so emoji and accents come through. Filter <code>author</code> and <code>local_time</code> the same way, and a pivot table counts messages per person. Numbers on a Mac opens the CSV with File &gt; Open.</p>
+        </div>
+
+        <h2 id="zip-title">If you already have Slack's export ZIP</h2>
+        <div class="prose">
+          <p>An owner or admin who already downloaded Slack's export can turn a channel into a spreadsheet without running the export again. Open the ZIP in the <a href="/slack-export-viewer">Slack export viewer</a>. It runs in your browser and does not upload the file. Pick a channel and download CSV.</p>
+          <p>The viewer's CSV is a different file from the extension's. Each message is a row with the columns that page documents: <code>timestamp</code> in ISO format (UTC), <code>user</code>, <code>text</code>, <code>thread_ts</code>, and <code>reply_count</code>. User IDs are replaced with names when <code>users.json</code> is in the export. Open it in Excel with Data &gt; From Text/CSV and UTF-8. On Free and Pro, the ZIP only includes public channels.</p>
+        </div>
+
+        <h2 id="archive-title">When you want a formatted archive</h2>
+        <div class="prose">
+          <p>When you want a formatted archive instead of a spreadsheet, Full export is a single $7 payment, not a subscription. It adds HTML with images, files, avatars, and custom emoji, in a ZIP that works offline, PDF through Chrome's Save as PDF, the files and images downloaded into the export, and exporting several conversations at once. Markdown and CSV stay free. In a free CSV export, files are linked back to Slack. <a href="/export-slack-to-pdf">How to export a Slack conversation to PDF</a> covers the PDF path.</p>
+          <p>This extension is not made by, affiliated with, or endorsed by Slack Technologies, LLC. Your workspace may still have rules about keeping copies of messages, especially at work. Check them before you export.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2 id="faq-title">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Can I export Slack to Excel without admin?</summary>
+            <div class="answer"><p>Yes. Slack's built-in export is only for workspace owners and admins, and it produces a ZIP of JSON. If you can open a channel, DM, group DM, or thread, Channel Export can save it as CSV for Excel. Nothing gets installed in your workspace.</p></div>
+          </details>
+          <details>
+            <summary>Does it include threads?</summary>
+            <div class="answer"><p>Yes, when you include them. Export a single thread, or export a channel and choose whether to include thread replies. Each message is its own row. In the CSV example on this site, replies are marked in the <code>is_reply</code> column. CSV is free.</p></div>
+          </details>
+          <details>
+            <summary>Is it free?</summary>
+            <div class="answer"><p>Yes. Markdown and CSV are free, with no message limits and no account. Opening the CSV in Excel, Google Sheets, or Numbers does not require a purchase. Full export is a single $7 payment, not a subscription. It adds HTML, PDF, files and images, and exporting several conversations at once.</p></div>
+          </details>
+          <details>
+            <summary>Is my data uploaded?</summary>
+            <div class="answer"><p>No. The export runs in your browser, using your own Slack sign-in. We have no server that receives your messages. The file saves to your Downloads folder, and the extension collects no analytics or usage data. The Slack export viewer also reads a JSON export in your browser and does not upload it.</p></div>
+          </details>
+          <details>
+            <summary>Can I get an .xlsx file?</summary>
+            <div class="answer"><p>The free export is CSV, one row per message. Open it in Excel and use Save As, then choose Excel Workbook, to keep an .xlsx file. Slack's own export is a ZIP of JSON, which the <a href="/slack-export-viewer">Slack export viewer</a> can turn into CSV.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <h2 id="guides-title">More guides</h2>
+        <ul class="guide-links">
+          <li><a href="/export-slack-without-admin">How to export Slack messages without admin access</a></li>
+          <li><a href="/export-slack-dms">How to export Slack DMs and group DMs</a></li>
+          <li><a href="/export-slack-thread">How to export a Slack thread</a></li>
+          <li><a href="/export-slack-channel-to-csv">How to export a Slack channel to CSV</a></li>
+          <li><a href="/export-slack-to-pdf">How to export a Slack conversation to PDF</a></li>
+          <li><a href="/save-slack-messages-free-plan">How to save Slack messages before the free plan's 90-day limit hides them</a></li>
+          <li><a href="/backup-slack-messages">How to back up Slack messages</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Export the conversation to a spreadsheet.</h2>
+        <a class="button button-manila" href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih" data-cws-link>Add to Chrome, free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Not affiliated with or endorsed by Slack Technologies, LLC. Slack is a trademark of Slack Technologies, LLC.</p>
+      <div class="footer-links">
+        <nav class="footer-guides" aria-label="Guides">
+          <span class="footer-label">Guides</span>
+          <a href="/export-slack-without-admin">Export without admin</a>
+          <a href="/export-slack-dms">Export Slack DMs</a>
+          <a href="/export-slack-thread">Export a thread</a>
+          <a href="/export-slack-channel-to-csv">Export to CSV</a>
+          <a href="/export-slack-to-excel" aria-current="page">Export to Excel</a>
+          <a href="/export-slack-to-pdf">Export to PDF</a>
+          <a href="/save-slack-messages-free-plan">Save free-plan messages</a>
+          <a href="/backup-slack-messages">Back up Slack messages</a>
+        </nav>
+        <nav class="footer-guides" aria-label="Tools">
+          <span class="footer-label">Tools</span>
+          <a href="/slack-export-viewer">Slack export viewer</a>
+        </nav>
+        <nav aria-label="Footer">
+          <a href="/privacy">Privacy policy</a>
+          <a href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih" data-cws-link>Chrome Web Store</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script data-goatcounter="https://channelexport.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

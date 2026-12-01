@@ -40,4 +40,8 @@
     <loc>https://channelexport.app/backup-slack-messages</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
+  <url>
+    <loc>https://channelexport.app/export-slack-to-excel</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
 </urlset>
