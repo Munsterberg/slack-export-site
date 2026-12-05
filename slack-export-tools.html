@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slack export tools compared (2026) | Channel Export</title>
+  <meta name="description" content="Compare Slack's official export, Slackdump, copy-paste, and the Channel Export Chrome extension. Who needs admin, and what each Slack export tool saves.">
+  <link rel="canonical" href="https://channelexport.app/slack-export-tools">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#2335d8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Channel Export">
+  <meta property="og:url" content="https://channelexport.app/slack-export-tools">
+  <meta property="og:title" content="Slack export tools compared (2026)">
+  <meta property="og:description" content="Compare Slack's official export, Slackdump, copy-paste, and the Channel Export Chrome extension. Who needs admin, and what each Slack export tool saves.">
+  <meta property="og:image" content="https://channelexport.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Channel Export: save Slack conversations to your computer. Nobody else gets a copy.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Slack export tools compared (2026)">
+  <meta name="twitter:description" content="Compare Slack's official export, Slackdump, copy-paste, and the Channel Export Chrome extension. Who needs admin, and what each Slack export tool saves.">
+  <meta name="twitter:image" content="https://channelexport.app/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the best way to export Slack messages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your role. Workspace owners and admins can run Slack's built-in export and download a ZIP of JSON. If you are not an admin and you use Chrome, Channel Export saves channels, DMs, and threads you can already open. Markdown and CSV are free. If you prefer a terminal, Slackdump is an open-source command-line tool that also works without admin access. For a few messages, copy and paste."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a Slack export tool that works without admin access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Slack's built-in export is for workspace owners and admins. Channel Export and Slackdump both work from an account that can open the conversation, without installing an app in the workspace. Your workplace may still have rules about keeping copies. Check them first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a Slack export Chrome extension?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Channel Export is a Chrome extension for Slack at app.slack.com. It exports channels, DMs, group DMs, and threads you can see. Markdown and CSV are free, with no message limits and no account. HTML, PDF, files and images, and exporting several conversations at once are in the $7 Full export, paid once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a Slackdump alternative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you want the same job without a terminal, Channel Export is a Chrome extension that exports conversations you can already open. Slack's official export is the path when you are an owner or admin and you want Slack's own JSON ZIP. Copy and paste covers a short conversation. Slackdump remains the option when you want a local command-line archive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Slack's official export include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On every plan, it can include messages and file links from public channels, as JSON in a ZIP. Private channels and direct messages are not included on Free or Pro. On Business+ and Enterprise, an owner can request an export that includes them. On the Free plan, file links in the export only go back 90 days. Each conversation is a folder of daily JSON files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can these tools export free-plan messages older than 90 days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Channel Export saves the history Slack shows you. On the free plan that is the last 90 days. Slackdump's FAQ says the API does not return messages older than 90 days on a free workspace. Slack's official export, run by an owner or admin, includes public-channel messages the workspace still stores. That can include messages older than 90 days that are hidden in the app. It leaves out data older than one year, and it leaves out private channels and DMs on the free plan."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="30" height="30" alt="">
+        Channel Export
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-optional" href="/privacy">Privacy</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero guide-hero">
+      <div class="wrap">
+        <h1>Slack export tools compared (2026)</h1>
+        <p class="guide-updated">Last updated <time datetime="2026-12">December 2026</time>.</p>
+        <div class="hero-row">
+          <p class="lede">Four ways to get Slack messages out: Slack's built-in export, Slackdump, copy and paste, and Channel Export. Which one fits depends on whether you are an owner, whether you want a terminal, and which conversations you can already open.</p>
+          <div class="hero-actions">
+            <a class="button button-manila" href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih" data-cws-link>Add to Chrome, free</a>
+            <span class="hero-note">For Slack in Chrome, at app.slack.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare" aria-labelledby="glance-title">
+      <div class="wrap">
+        <div class="guide-copy">
+          <h2 id="glance-title">At a glance</h2>
+          <div class="prose">
+            <p>Channel Export publishes this page. The Slack rows follow Slack's help center. The Slackdump row follows the <a href="https://github.com/rusq/slackdump">Slackdump README</a>. Nothing here is a ranking, a user count, or a score.</p>
+          </div>
+        </div>
+        <div class="compare-wrap">
+          <table class="compare">
+            <caption>Sources: Slack's <a href="https://slack.com/help/articles/201658943-Export-your-workspace-data">Export your workspace data</a>, <a href="https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports">How to read Slack data exports</a>, and <a href="https://slack.com/help/articles/115002422943-Usage-limits-for-free-workspaces">Usage limits for free workspaces</a>, plus the Slackdump README.</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Compared by</span></th>
+                <th scope="col">Slack's export</th>
+                <th scope="col">Slackdump</th>
+                <th scope="col">Copy, paste, or print</th>
+                <th scope="col">Channel Export</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Who can use it</th>
+                <td>Workspace owners and admins for public channels. Org owners and org admins on Enterprise. Members with the Export Admin role. A regular member cannot start it.</td>
+                <td>The signed-in member. No admin role, and no Slack app to install.</td>
+                <td>Anyone who can open the conversation in Slack.</td>
+                <td>Anyone who can open the conversation in Chrome. No admin role.</td>
+              </tr>
+              <tr>
+                <th scope="row">What you can export</th>
+                <td>Messages and file links from public channels on every plan. Private channels and direct messages on Business+ and Enterprise, after an owner requests that export.</td>
+                <td>Public and private messages, threads, files, users, and emoji the account can access.</td>
+                <td>Messages already loaded on the page. Thread replies you have not opened are easy to miss.</td>
+                <td>Channels, DMs, group DMs, and threads the account can open.</td>
+              </tr>
+              <tr>
+                <th scope="row">Output</th>
+                <td>A ZIP of JSON. One JSON file per day in each conversation folder. An Enterprise export of one user's conversations can be JSON or TXT.</td>
+                <td>A SQLite archive, a ZIP in Slack's export layout, per-channel JSON, or HTML.</td>
+                <td>Text on the clipboard, or a browser printout of the loaded page.</td>
+                <td>Markdown and CSV free. HTML, PDF, files and images, and bulk export in the $7 Full export.</td>
+              </tr>
+              <tr>
+                <th scope="row">What you need</th>
+                <td>Owner or admin access. Start it from Slack's import and export settings. Slack emails you when the ZIP is ready.</td>
+                <td>A terminal. Install the program, then sign in through its browser login or import a token and cookie.</td>
+                <td>The Slack window. Nothing to install.</td>
+                <td>Chrome, the extension, and Slack open at app.slack.com.</td>
+              </tr>
+              <tr>
+                <th scope="row">Free plan</th>
+                <td>Public-channel messages the workspace still stores. File links from the last 90 days. Private channels and DMs are left out.</td>
+                <td>Its FAQ says the API does not return messages older than 90 days on a free workspace.</td>
+                <td>The last 90 days, and only the messages that have loaded.</td>
+                <td>The history Slack shows you, which is the last 90 days, including DMs you can open.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guide-copy guide-follow">
+          <h2 id="official-title">Slack's official workspace export</h2>
+          <div class="prose">
+            <p>Slack's own export is the admin tool. On Free and Pro, workspace owners and admins can export messages and file links from public channels in JSON. Slack's help article also lists org owners and org admins on Enterprise plans, and members with the Export Admin system role. A regular member has no button for it. The steps are in <a href="https://slack.com/help/articles/201658943-Export-your-workspace-data">Export your workspace data</a>: from the desktop app, Admin, Workspace settings, Security, Import &amp; export data, then the Export tab. Choose a date range and start the export. Slack emails you when the ZIP is ready to download.</p>
+            <p>What the ZIP contains depends on the plan. Public-channel messages and file links are available on Free, Pro, Business+, and Enterprise. Private channels and direct messages, including Slackbot conversations, are marked unavailable on Free and Pro. Group DMs are in the all-channels export, the same one that adds private channels, and they are left out of a public-channels-only export. On Business+ and Enterprise that broader export is separate, and an owner has to request it. On Business+, workspace owners apply for it. On Enterprise, org owners contact Slack to request the self-serve export tools. Public Salesforce channels are included with public-channel exports. Workspace owners on Free and Pro have to apply before they can export limited-access Salesforce channels.</p>
+            <p>The download is a ZIP. Public-channel exports, and exports of all channels and conversations, are JSON. Each channel or direct message has its own folder, and each day of messages is its own JSON file, plus reference files such as <code>users.json</code> and <code>channels.json</code>. An Enterprise export of a single user's conversations can be JSON or TXT. <a href="https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports">How to read Slack data exports</a> explains the layout. The ZIP holds links back to files in the workspace. On the Free plan, those file links only go back 90 days.</p>
+            <p>To read that ZIP, or to turn a channel into CSV or Markdown, use the free <a href="/slack-export-viewer">Slack export viewer</a>. It runs in your browser and does not upload the file.</p>
+            <p>On the free plan you can view and search messages and files from the last 90 days. Messages and files older than one year are deleted, and since August 26, 2024 that deletion runs on a rolling basis. A workspace owner can instead choose to delete messages after 90 days. Slack describes this in <a href="https://slack.com/help/articles/115002422943-Usage-limits-for-free-workspaces">Usage limits for free workspaces</a>. The official export includes public-channel messages the workspace still stores, so it can include messages older than 90 days that are hidden in the app, up to that retention limit. It still leaves out private channels and DMs. <a href="/save-slack-messages-free-plan">How to save Slack messages before the free plan's 90-day limit hides them</a> covers that case.</p>
+          </div>
+
+          <h2 id="slackdump-title">Slackdump</h2>
+          <div class="prose">
+            <p><a href="https://github.com/rusq/slackdump">Slackdump</a> is an open-source command-line program by rusq, licensed under the GNU AGPLv3. Its README describes it as a way to save public and private Slack messages, threads, files, users, and emoji locally, and to generate a Slack export, without admin privileges. You run it in a terminal. It is a different kind of tool from a Chrome extension, and it is a different path from Slack's admin export.</p>
+            <p>Install is covered in the README. On macOS that path is Homebrew (<code>brew install slackdump</code>). On other systems, download a release for your operating system, unpack it, and run the executable. You can also build it from the repository with Go. The first-run menu is a wizard. <code>slackdump help quickstart</code> is the project's own quickstart.</p>
+            <p>You do not create a Slack app. The README says to run Slackdump and let its browser login handle authentication, or to import a token and cookie from your own browser Slack session. The quickstart recommends removing that secret file after the import.</p>
+            <p>The README lists several ways to save data. <code>archive</code> writes a SQLite database, and the project's export docs call that the format to use for an incremental backup. <code>export</code> writes a ZIP aimed at Slack's export layout. The default type is the one those docs call Mattermost; Standard is the other documented type. <code>dump</code> writes JSON with one channel per file. <code>slackdump convert</code> can turn an archive into HTML, and <code>slackdump view</code> opens a local viewer. An export downloads file attachments by default. On a free workspace, Slackdump's FAQ says the API does not return messages older than 90 days, so the tool cannot retrieve them.</p>
+            <p>The README includes a warning for Enterprise workspaces: depending on the plan and security settings, using Slackdump may trigger Slack security alerts or notify workspace administrators of unusual or automated access. It also says you are responsible for your organization's policies and for Slack's terms of service. Read that note before you run it at work.</p>
+          </div>
+
+          <h2 id="manual-title">Copy, paste, or print</h2>
+          <div class="prose">
+            <p>For a few messages, select them in Slack and paste them into a document. To print, or to use the browser's Save as PDF, open the channel or DM on the web and print. Nothing extra to install, and you only copy what is on screen.</p>
+            <p>Slack loads history as you scroll, so the page only holds messages that have already loaded. A long channel prints as a short slice. Thread replies you have not opened are easy to miss. <a href="/export-slack-to-pdf">How to export a Slack conversation to PDF</a> covers that limit. For one thread, see <a href="/export-slack-thread">how to export a Slack thread</a>.</p>
+          </div>
+
+          <h2 id="extension-title">Channel Export</h2>
+          <div class="prose">
+            <p>Channel Export is a Slack export Chrome extension, and it is the Slack export tool on this site. It exports any channel, DM, group DM, or thread your account can open. No admin is needed, nothing is installed in the workspace, and the export runs in your browser using your own Slack sign-in. We have no server that receives your messages. The extension collects no analytics or usage data, and it never posts, edits, or deletes anything. The <a href="/privacy">privacy policy</a> has the details. <a href="/export-slack-without-admin">Exporting Slack without admin access</a> uses the same extension.</p>
+            <p>You get the same history Slack shows you. On paid plans that is usually everything. On the free plan it is the last 90 days, so older messages cannot be reached. The extension does not run inside the Slack desktop app. Open app.slack.com in Chrome and export from there. Install it from the <a href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih">Chrome Web Store</a>.</p>
+            <p>Markdown and CSV are free, with no message limits and no account. Markdown is a readable document with names, timestamps, thread replies, reactions, and links back to files. CSV is one row per message, for a spreadsheet. In a free export, files are linked back to Slack. See <a href="/export-slack-channel-to-csv">how to export a Slack channel to CSV</a> and <a href="/export-slack-dms">how to export Slack DMs and group DMs</a>.</p>
+            <p>Full export is a single $7 payment, not a subscription. It adds HTML with images, files, avatars, and custom emoji, in a ZIP that works offline, PDF through Chrome's Save as PDF, the files and images downloaded into the export, and exporting several conversations at once. If you are leaving a job or you want that offline HTML archive, see <a href="/backup-slack-messages">how to back up Slack messages</a>.</p>
+            <p>This extension is not made by, affiliated with, or endorsed by Slack Technologies, LLC. Your workspace may still have rules about keeping copies of messages, especially at work. Check them before you export.</p>
+          </div>
+
+          <h2 id="which-title">Which should you use</h2>
+          <ul class="steps">
+            <li><strong>You are an owner or admin and you want Slack's own archive.</strong> Run Slack's export. On Free and Pro that is public channels. On Business+ or Enterprise, private channels and DMs are included only after an owner requests that export and Slack enables it. Read the ZIP in the <a href="/slack-export-viewer">Slack export viewer</a>.</li>
+            <li><strong>You are not an admin, and you want a file from Chrome.</strong> Use Channel Export for channels, DMs, and threads you can already open. Markdown and CSV are free. The steps are in <a href="/export-slack-without-admin">export without admin</a>.</li>
+            <li><strong>You want a terminal, a resumable local archive, or a Slack-style ZIP.</strong> Use Slackdump. Install it from the README, sign in, and read the Enterprise warning before you run it on a company workspace.</li>
+            <li><strong>You need a few messages in a note or an email.</strong> Copy and paste. Print or Save as PDF only when the history you need has already loaded. The limit is in the <a href="/export-slack-to-pdf">PDF guide</a>.</li>
+            <li><strong>The workspace is on the free plan and you need a DM or a private channel.</strong> Slack's free-plan export leaves those out. Channel Export and Slackdump can save conversations you can still open, which is the last 90 days Slack shows. See the <a href="/save-slack-messages-free-plan">free-plan guide</a> and the <a href="/export-slack-dms">DM guide</a>.</li>
+            <li><strong>You are leaving, or the workspace is shutting down.</strong> Export while the account can still open the conversation, and only keep what policy allows. <a href="/backup-slack-messages">How to back up Slack messages</a> is the checklist.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2 id="faq-title">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>What is the best way to export Slack messages?</summary>
+            <div class="answer"><p>It depends on your role. Workspace owners and admins can run Slack's built-in export and download a ZIP of JSON. If you are not an admin and you use Chrome, Channel Export saves channels, DMs, and threads you can already open. Markdown and CSV are free. If you prefer a terminal, Slackdump is an open-source command-line tool that also works without admin access. For a few messages, copy and paste.</p></div>
+          </details>
+          <details>
+            <summary>Is there a Slack export tool that works without admin access?</summary>
+            <div class="answer"><p>Yes. Slack's built-in export is for workspace owners and admins. Channel Export and Slackdump both work from an account that can open the conversation, without installing an app in the workspace. Your workplace may still have rules about keeping copies. Check them first.</p></div>
+          </details>
+          <details>
+            <summary>Is there a Slack export Chrome extension?</summary>
+            <div class="answer"><p>Yes. Channel Export is a Chrome extension for Slack at app.slack.com. It exports channels, DMs, group DMs, and threads you can see. Markdown and CSV are free, with no message limits and no account. HTML, PDF, files and images, and exporting several conversations at once are in the $7 Full export, paid once.</p></div>
+          </details>
+          <details>
+            <summary>What is a Slackdump alternative?</summary>
+            <div class="answer"><p>If you want the same job without a terminal, Channel Export is a Chrome extension that exports conversations you can already open. Slack's official export is the path when you are an owner or admin and you want Slack's own JSON ZIP. Copy and paste covers a short conversation. Slackdump remains the option when you want a local command-line archive.</p></div>
+          </details>
+          <details>
+            <summary>What does Slack's official export include?</summary>
+            <div class="answer"><p>On every plan, it can include messages and file links from public channels, as JSON in a ZIP. Private channels and direct messages are not included on Free or Pro. On Business+ and Enterprise, an owner can request an export that includes them. On the Free plan, file links in the export only go back 90 days. Each conversation is a folder of daily JSON files.</p></div>
+          </details>
+          <details>
+            <summary>Can these tools export free-plan messages older than 90 days?</summary>
+            <div class="answer"><p>Channel Export saves the history Slack shows you. On the free plan that is the last 90 days. Slackdump's FAQ says the API does not return messages older than 90 days on a free workspace. Slack's official export, run by an owner or admin, includes public-channel messages the workspace still stores. That can include messages older than 90 days that are hidden in the app. It leaves out data older than one year, and it leaves out private channels and DMs on the free plan.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <h2 id="guides-title">More guides</h2>
+        <ul class="guide-links">
+          <li><a href="/export-slack-without-admin">How to export Slack messages without admin access</a></li>
+          <li><a href="/export-slack-dms">How to export Slack DMs and group DMs</a></li>
+          <li><a href="/export-slack-thread">How to export a Slack thread</a></li>
+          <li><a href="/export-slack-channel-to-csv">How to export a Slack channel to CSV</a></li>
+          <li><a href="/export-slack-to-excel">How to export Slack to Excel</a></li>
+          <li><a href="/export-slack-to-notion">How to export Slack to Notion</a></li>
+          <li><a href="/export-slack-to-pdf">How to export a Slack conversation to PDF</a></li>
+          <li><a href="/save-slack-messages-free-plan">How to save Slack messages before the free plan's 90-day limit hides them</a></li>
+          <li><a href="/backup-slack-messages">How to back up Slack messages</a></li>
+          <li><a href="/export-slack-messages-for-hr-legal">How to export Slack messages for HR or a legal record</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Export a conversation you can open.</h2>
+        <a class="button button-manila" href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih" data-cws-link>Add to Chrome, free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Not affiliated with or endorsed by Slack Technologies, LLC. Slack is a trademark of Slack Technologies, LLC.</p>
+      <div class="footer-links">
+        <nav class="footer-guides" aria-label="Guides">
+          <span class="footer-label">Guides</span>
+          <a href="/export-slack-without-admin">Export without admin</a>
+          <a href="/export-slack-dms">Export Slack DMs</a>
+          <a href="/export-slack-thread">Export a thread</a>
+          <a href="/export-slack-channel-to-csv">Export to CSV</a>
+          <a href="/export-slack-to-excel">Export to Excel</a>
+          <a href="/export-slack-to-notion">Export to Notion</a>
+          <a href="/export-slack-to-pdf">Export to PDF</a>
+          <a href="/save-slack-messages-free-plan">Save free-plan messages</a>
+          <a href="/backup-slack-messages">Back up Slack messages</a>
+          <a href="/export-slack-messages-for-hr-legal">Export for HR or legal</a>
+          <a href="/slack-export-tools" aria-current="page">Compare export tools</a>
+        </nav>
+        <nav class="footer-guides" aria-label="Tools">
+          <span class="footer-label">Tools</span>
+          <a href="/slack-export-viewer">Slack export viewer</a>
+        </nav>
+        <nav aria-label="Footer">
+          <a href="/privacy">Privacy policy</a>
+          <a href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih" data-cws-link>Chrome Web Store</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script data-goatcounter="https://channelexport.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

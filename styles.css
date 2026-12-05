@@ -1055,6 +1055,60 @@ html:not(.js) .export-btn {
   margin-top: 0.45rem;
 }
 
+.guide-updated {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: #c3c9ff;
+}
+
+.guide-follow {
+  margin-top: 2.75rem;
+}
+
+.compare-wrap {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.compare {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.compare caption {
+  caption-side: bottom;
+  padding-top: 0.75rem;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.compare th,
+.compare td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.compare thead th {
+  font-size: 0.875rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  border-bottom: 2px solid var(--ink);
+}
+
+.compare th[scope="row"] {
+  font-weight: 700;
+}
+
+.compare a {
+  font-weight: 600;
+}
+
 /* Slack export viewer */
 
 .viewer-section {
