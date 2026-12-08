@@ -1055,6 +1055,17 @@ html:not(.js) .export-btn {
   margin-top: 0.45rem;
 }
 
+.guide-links.guide-index li + li {
+  margin-top: 1.15rem;
+}
+
+.guide-links.guide-index p {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
 .guide-updated {
   margin-top: 1rem;
   font-size: 0.875rem;
