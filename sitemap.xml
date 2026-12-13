@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://channelexport.app/export-slack-thread</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://channelexport.app/export-slack-channel-to-csv</loc>
@@ -30,7 +30,11 @@
   </url>
   <url>
     <loc>https://channelexport.app/print-slack-conversation</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://channelexport.app/copy-slack-conversation</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://channelexport.app/slack-export-viewer</loc>
@@ -62,7 +66,7 @@
   </url>
   <url>
     <loc>https://channelexport.app/export-slack-to-google-docs</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://channelexport.app/export-slack-messages-for-hr-legal</loc>
@@ -82,6 +86,6 @@
   </url>
   <url>
     <loc>https://channelexport.app/guides</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
 </urlset>
