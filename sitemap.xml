@@ -10,11 +10,11 @@
   </url>
   <url>
     <loc>https://channelexport.app/export-slack-without-admin</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://channelexport.app/export-slack-dms</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://channelexport.app/export-slack-thread</loc>
@@ -38,7 +38,11 @@
   </url>
   <url>
     <loc>https://channelexport.app/export-slack-connect-channel</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://channelexport.app/export-private-slack-channel</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://channelexport.app/slack-export-viewer</loc>
@@ -46,7 +50,7 @@
   </url>
   <url>
     <loc>https://channelexport.app/save-slack-messages-free-plan</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://channelexport.app/backup-slack-messages</loc>
@@ -102,6 +106,6 @@
   </url>
   <url>
     <loc>https://channelexport.app/guides</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
