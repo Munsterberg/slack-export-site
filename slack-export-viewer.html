@@ -172,7 +172,7 @@
         <div class="prose">
           <p>Slack's own export is not a spreadsheet. The ZIP holds one folder per conversation. Each day of messages is a JSON file, and <code>users.json</code> lists people, so an ID such as <code>U0…</code> can be shown as a name. A mention is stored as <code>&lt;@U0…&gt;</code>. This Slack export viewer reads that structure and fills in the names.</p>
           <p>On Free and Pro plans, the export only includes public channels. Private channels and direct messages are left out. Including them takes a Business+ or Enterprise Grid workspace, and an owner or admin still has to run the export.</p>
-          <p>CSV has one row per message: timestamp in ISO format, user, text, <code>thread_ts</code>, and <code>reply_count</code>. Markdown is grouped by day. The file is parsed in this tab. It is not uploaded, and this tool does not set a cookie.</p>
+          <p>CSV has one row per message: timestamp in ISO format, user, text, <code>thread_ts</code>, and <code>reply_count</code>. Markdown is grouped by day. The file is parsed in this tab. It is not uploaded, and this tool does not set a cookie. The JSON is not a readable HTML archive. If you can still open the conversation in Slack, <a href="/export-slack-to-html">how to export Slack to HTML</a> covers the offline HTML ZIP in Full export.</p>
         </div>
       </div>
     </section>
@@ -182,7 +182,7 @@
         <h2 id="extension-title">Export a channel, DM, or thread without an admin</h2>
         <div class="prose">
           <p>Slack's export is the wrong tool when you just need one conversation, or when you aren't an owner. <a href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih">Channel Export</a> is a Chrome extension that saves a channel, direct message, group DM, or thread you can already open. It does not need a workspace export or admin rights.</p>
-          <p>Add it from the Chrome Web Store, open the conversation at <a href="https://app.slack.com">app.slack.com</a>, and click Export. Markdown and CSV save to your computer.</p>
+          <p>Add it from the Chrome Web Store, open the conversation at <a href="https://app.slack.com">app.slack.com</a>, and click Export. Markdown and CSV save to your computer. HTML, in a ZIP that works offline, is in the $7 Full export. <a href="/export-slack-to-html">How to export Slack to HTML</a> covers that archive.</p>
         </div>
       </div>
     </section>
@@ -245,6 +245,7 @@
           <a href="/export-slack-to-markdown">Export to Markdown</a>
           <a href="/export-slack-to-google-docs">Export to Google Docs</a>
           <a href="/export-slack-to-word">Export to Word</a>
+          <a href="/export-slack-to-html">Export to HTML</a>
           <a href="/export-slack-to-pdf">Export to PDF</a>
           <a href="/print-slack-conversation">Print a conversation</a>
           <a href="/copy-slack-conversation">Copy a conversation</a>
