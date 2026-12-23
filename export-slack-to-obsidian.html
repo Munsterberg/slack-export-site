@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to export Slack to Obsidian | Channel Export</title>
+  <meta name="description" content="Export Slack to Obsidian as Markdown. Save Slack messages to an Obsidian vault from any channel, DM, or thread you can see. No admin, no OAuth. Markdown is free.">
+  <link rel="canonical" href="https://channelexport.app/export-slack-to-obsidian">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#2335d8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Channel Export">
+  <meta property="og:url" content="https://channelexport.app/export-slack-to-obsidian">
+  <meta property="og:title" content="How to export Slack to Obsidian">
+  <meta property="og:description" content="Export Slack to Obsidian as Markdown. Save Slack messages to an Obsidian vault from any channel, DM, or thread you can see. No admin, no OAuth. Markdown is free.">
+  <meta property="og:image" content="https://channelexport.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Channel Export: save Slack conversations to your computer. Nobody else gets a copy.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to export Slack to Obsidian">
+  <meta name="twitter:description" content="Export Slack to Obsidian as Markdown. Save Slack messages to an Obsidian vault from any channel, DM, or thread you can see. No admin, no OAuth. Markdown is free.">
+  <meta name="twitter:image" content="https://channelexport.app/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to export Slack to Obsidian",
+      "description": "Export Slack to Obsidian as Markdown. Save Slack messages to an Obsidian vault from any channel, DM, or thread you can see. No admin, no OAuth. Markdown is free.",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://channelexport.app/export-slack-to-obsidian",
+      "image": "https://channelexport.app/og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Channel Export",
+        "url": "https://channelexport.app/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Channel Export",
+        "url": "https://channelexport.app/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Channel Export",
+          "item": "https://channelexport.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Slack export guides",
+          "item": "https://channelexport.app/guides"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to export Slack to Obsidian",
+          "item": "https://channelexport.app/export-slack-to-obsidian"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to export Slack to Obsidian",
+      "description": "Export Slack to Obsidian as Markdown. Save Slack messages to an Obsidian vault from any channel, DM, or thread you can see. No admin, no OAuth. Markdown is free.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "text": "Add Channel Export to Chrome."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "text": "Open the channel, DM, group DM, or thread at app.slack.com in Chrome."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "text": "Click Export and choose Markdown. Pick a date range and whether to include thread replies, then save. The .md file goes to your Downloads folder."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "text": "Drop the .md file into your Obsidian vault folder, for example Meetings/ or Slack-Archive/. Obsidian lists it as a note. There is no import step."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I export Slack to Obsidian without admin or OAuth?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add Channel Export to Chrome, open the channel, DM, group DM, or thread at app.slack.com, and click Export. Choose Markdown, then drop the .md file into your Obsidian vault folder. Nothing is installed in the workspace. There is no Slack app, no OAuth token, and no admin approval. Markdown is free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I save a private Slack channel or DM to Obsidian?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you can already open it. Channel Export works on public channels, private channels you belong to, 1:1 DMs, group DMs, and threads. Slack's native export on Free and Pro covers public channels only. Drop the Markdown file into the vault the same way as a public channel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Obsidian note include Slack thread replies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when you include thread replies in the Markdown export. Each reply sits under the message it answers. You can also export one thread from the thread panel and drop that file into the vault. A thread is usually a better size for one note than a whole channel. Markdown is free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Slack images and attachments kept in Obsidian?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In a free Markdown export, files are linked back to Slack. Those links open in Slack only while you still have access and the file is still there. Full export is a single $7 payment, not a subscription. It downloads the files and images into the export. Copy those downloaded files into the vault if you want them next to the note. You do not need Full export for the Markdown file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does exporting Slack to Obsidian upload my messages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The export runs in your browser, using your own Slack sign-in. We have no server that receives your messages. The file saves to your Downloads folder, and the extension collects no analytics or usage data. Obsidian only receives the file when you copy it into the vault yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I bulk-export several Slack channels into an Obsidian vault?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A free Markdown export saves one conversation at a time. Full export is a single $7 payment through ExtensionPay, not a subscription. It can export several conversations at once. Drop each .md file into the vault. Markdown stays free for a single conversation. The extension does not sync, and Obsidian does not stay in sync with Slack."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="30" height="30" alt="">
+        Channel Export
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-optional" href="/privacy">Privacy</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero guide-hero">
+      <div class="wrap">
+        <h1>How to export Slack to Obsidian</h1>
+        <div class="hero-row">
+          <p class="lede">To export Slack to Obsidian, save the channel, DM, or thread as Markdown and drop that .md file into your vault. Obsidian reads Markdown files on your computer. Slack's own export is a ZIP of JSON, and a regular member cannot start it. On Free and Pro it covers public channels. Community plugins and Zapier or Make recipes usually need a Slack app, a bot token, or OAuth, and they often capture messages going forward. Channel Export saves any channel, DM, group DM, or thread you can already open as one .md file, free, with no admin rights and no OAuth bot.</p>
+          <div class="hero-actions">
+            <a class="button button-manila" href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih" data-cws-link>Add to Chrome, free</a>
+            <span class="hero-note">For Slack in Chrome, at app.slack.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="steps" aria-labelledby="steps-title">
+      <div class="wrap">
+        <div class="guide-copy">
+          <h2 id="why-title">Why Slack to Obsidian is a Markdown job</h2>
+          <div class="prose">
+            <p>Obsidian is a folder of Markdown files, the vault. To save Slack messages to Obsidian, you need a <code>.md</code> file you can drop into that folder. There is no Slack import in Obsidian itself. A Slack channel to Obsidian Markdown is one file for the conversation, with the author and the time still on each message.</p>
+            <p>Nothing on a channel, a DM, or a thread saves the conversation as Markdown. Slack's built-in export is a workspace tool. The steps are in <a href="https://slack.com/help/articles/201658943-Export-your-workspace-data">Export your workspace data</a>. On Free and Pro, that article says Workspace Owners and Admins can export messages and file links from public channels in JSON format. A regular member cannot start it. Private channels and direct messages are marked not available on Free and Pro. That ZIP is a poor file to drop into an Obsidian vault.</p>
+            <p>Copying messages copies what is on screen. Thread replies you have not opened are easy to miss. The help center does not describe that paste as a transcript with a name and a time on every message. <a href="/copy-slack-conversation">How to copy a Slack conversation</a> goes through those limits.</p>
+          </div>
+
+          <h2 id="steps-title">Export a Slack channel to Obsidian Markdown</h2>
+          <ol class="steps">
+            <li>Add Channel Export to Chrome.</li>
+            <li>Open the channel, DM, group DM, or thread at app.slack.com in Chrome.</li>
+            <li>Click Export and choose Markdown. Pick a date range and whether to include thread replies, then save. The .md file goes to your Downloads folder.</li>
+            <li>Drop the .md file into your Obsidian vault folder, for example Meetings/ or Slack-Archive/. Obsidian lists it as a note. There is no import step.</li>
+          </ol>
+          <div class="prose">
+            <p>Channel Export is a Chrome extension. Install it from the <a href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih">Chrome Web Store</a>. Markdown is free, with no message limits and no account. Exporting a Slack channel to Markdown gives you one <code>.md</code> file: each message keeps its author and time, thread replies sit under the message they answer, and reactions and links back to files are included. You can export a channel, a private channel you're a member of, a 1:1 DM, a group DM, or a single thread, for all time, the last 30 days, or your own dates. In a thread, click Export in the thread panel. <a href="/export-slack-thread">How to export a Slack thread</a> covers that panel. <a href="/export-slack-dms">How to export Slack DMs</a> covers direct messages. <a href="/export-slack-to-markdown">How to export Slack to Markdown</a> covers the file itself.</p>
+            <p>The export runs locally in your browser, using your own Slack sign-in. Nothing gets installed in your workspace, and it never posts, edits, or deletes anything. We have no server that receives your messages. The extension collects no analytics or usage data. The <a href="/privacy">privacy policy</a> has the details. You get the same history Slack shows you. On paid plans that's usually everything. On the <a href="/save-slack-messages-free-plan">free plan</a>, Slack only shows the last 90 days, so older messages can't be reached. Open <a href="https://app.slack.com">app.slack.com</a> in Chrome. The extension does not run inside the Slack desktop app.</p>
+            <p>In a free export, files are linked back to Slack, not downloaded. Full export is a single $7 payment through ExtensionPay, not a subscription. It adds HTML, PDF through Chrome's Save as PDF, downloaded files and images, and exporting several conversations at once. You do not need Full export for a Markdown file. Markdown and CSV stay free.</p>
+          </div>
+
+          <h2 id="vault-title">Drop the file into the Obsidian vault</h2>
+          <div class="prose">
+            <p>Obsidian is a folder of Markdown files. To import Slack into Obsidian, drop the <code>.md</code> file into the vault folder. A subfolder such as <code>Meetings/</code> or <code>Slack-Archive/</code> keeps the export next to the notes it belongs with. Obsidian lists it as a note. There is no import step, and this extension does not install an Obsidian plugin. The note keeps authors, timestamps, thread replies, reactions, and links back to files. Those file links open in Slack only while you still have access and the file is still there.</p>
+            <p>Name the file with the channel and the dates you exported. It is a copy from that moment. Obsidian does not stay in sync with Slack. The extension does not sync either. A long channel becomes a long note. For one decision, export the thread and drop that file in instead. Export again when you want a newer copy, and drop that new file in yourself.</p>
+          </div>
+
+          <h2 id="organize-title">Organize and link the note in Obsidian</h2>
+          <div class="prose">
+            <p>Once the file is in the vault, Obsidian treats it like any other note. You can add a wikilink from a meeting note to the Slack export, for example <code>[[Slack-Archive/q3-launch]]</code>. You can add a tag such as <code>#slack</code> or <code>#meeting</code> in the note. A map of content, a MOC, can list the Slack notes you want to find again. Those links and tags are yours to add in Obsidian. The extension writes the conversation. It does not add wikilinks, tags, or a MOC.</p>
+            <p>Keep one file per channel when that channel is the record. Keep one file per thread for a decision, an incident, or a request. Name the files so a search in Obsidian finds the channel. The Markdown file is plain text, so Obsidian search can find a name, a date, or a phrase from the conversation.</p>
+            <p>In a free export, images and files stay as links back to Slack. If you want the pictures and files in the vault after Slack access ends, Full export downloads the files and images. Copy those downloaded files into the vault folder next to the note. The HTML ZIP is a separate offline archive, with images, files, avatars, and custom emoji. <a href="/export-slack-to-html">How to export Slack to HTML</a> covers that ZIP. Obsidian reads the Markdown file. <a href="/download-slack-files">How to download files from a Slack channel</a> covers the file links in a free export and the downloaded files in Full export.</p>
+            <p>To save several channels, DMs, and threads in one pass, see <a href="/bulk-export-slack-channels">how to bulk export Slack channels</a>. Drop each Markdown file into the vault. Free Markdown still saves one conversation at a time.</p>
+            <p>Your workspace may still have rules about keeping copies of messages, especially at work. Check them before you export. This extension is not made by, affiliated with, or endorsed by Slack Technologies, LLC or Obsidian. Slack is a trademark of Slack Technologies, LLC.</p>
+          </div>
+
+          <h2 id="zip-title">If you already have Slack's export ZIP</h2>
+          <div class="prose">
+            <p>If you already have the official ZIP, open it in the <a href="/slack-export-viewer">Slack export viewer</a>. It runs in your browser and does not upload the file. Download Markdown for a channel from there, then drop that file into the vault. The viewer's Markdown is grouped by day. Names replace user IDs when <code>users.json</code> is in the export. On Free and Pro, the ZIP only includes public channels.</p>
+            <p>Channel Export does not take that ZIP as input. If you can still open the conversation at app.slack.com, export it as Markdown and drop that file into Obsidian.</p>
+          </div>
+        </div>
+
+        <div class="guide-copy guide-follow">
+          <h2 id="compare-title">Four ways people try to get Slack into Obsidian</h2>
+          <div class="prose">
+            <p>Use Channel Export when you can open the conversation in Chrome and you want a Markdown file for the vault. Use Slack's workspace export when an owner needs the JSON ZIP, then convert a channel yourself. Copy and paste only for a short stretch already on screen. Use Zapier, Make, or a community plugin when you want new messages captured from now on, and the workspace allows that app.</p>
+          </div>
+        </div>
+        <div class="compare-wrap">
+          <table class="compare">
+            <caption>Slack's column follows <a href="https://slack.com/help/articles/201658943-Export-your-workspace-data">Export your workspace data</a> and <a href="https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports">How to read Slack data exports</a>. Copy and paste follows the limits on how to copy a Slack conversation. Zapier, Make, and community plugins follow the usual Slack-app and new-message setups those tools publish. Channel Export follows the export steps and the $7 Full export described on this site.</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Compared by</span></th>
+                <th scope="col">Channel Export</th>
+                <th scope="col">Slack native JSON export</th>
+                <th scope="col">Copy and paste from Slack</th>
+                <th scope="col">Zapier, Make, or community plugins</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Who can run it</th>
+                <td>Any channel, private channel you belong to, DM, group DM, or thread you can already open. No admin. Nothing is installed in the workspace. No OAuth token.</td>
+                <td>Workspace Owners and Admins. Slack's help also lists Org Owners and Admins on Enterprise, and members with the Export Admin role. A regular member cannot start it.</td>
+                <td>Anyone who can open the conversation and select messages already on screen.</td>
+                <td>Usually a Slack app, a bot token, or OAuth, and often admin approval in the workspace.</td>
+              </tr>
+              <tr>
+                <th scope="row">What you get</th>
+                <td>One .md file, free, for one conversation at a time. Full export adds several conversations at once, downloaded files and images, HTML, and PDF.</td>
+                <td>A ZIP of raw JSON. Public channels are JSON, one file for each date messages were sent, with a user ID and a Unix timestamp. Scripts or a viewer are a second step.</td>
+                <td>A paste of what has already loaded. The help center does not describe that paste as a transcript with a name and a time on every message. Thread replies you have not opened are easy to miss.</td>
+                <td>Usually new messages going forward, after the automation or plugin is on. Past history is often left out unless you build a separate backfill.</td>
+              </tr>
+              <tr>
+                <th scope="row">Private channels and DMs</th>
+                <td>A private channel, 1:1 DM, or group DM you can open. You get the same history Slack shows you. On the free plan, that is the last 90 days.</td>
+                <td>Not available on Free and Pro. On Business+ and Enterprise, owners must apply, and Slack's guide limits those exports.</td>
+                <td>Yes, for messages already loaded in a conversation you can open.</td>
+                <td>Depends on the app, the token, and the permissions the workspace granted. A private channel or DM is not automatic.</td>
+              </tr>
+              <tr>
+                <th scope="row">Obsidian vault</th>
+                <td>Drop the .md file into the vault folder. Obsidian lists it as a note. There is no import step. The extension does not sync.</td>
+                <td>The JSON is not a note. You would convert it yourself, then drop the result into the vault.</td>
+                <td>A paste can land in a note. It only covers the messages already on screen, and thread replies you have not opened are easy to miss.</td>
+                <td>Some plugins write Markdown into a vault after a Slack app is installed. That setup is a different job from exporting history you can already see.</td>
+              </tr>
+              <tr>
+                <th scope="row">Files and images</th>
+                <td>Free Markdown links files back to Slack. Full export downloads the files and images. Copy those files into the vault if you want them next to the note.</td>
+                <td>The workspace export includes links to files, not the files. Free workspaces can only export file links from the last 90 days.</td>
+                <td>A paste often drops the files.</td>
+                <td>Depends on the plugin or recipe. Many new-message automations save text, not a local copy of every past file.</td>
+              </tr>
+              <tr>
+                <th scope="row">What it costs</th>
+                <td>Markdown and CSV are free, with no message limits and no account. HTML, PDF, downloaded files and images, and exporting several conversations at once are the $7 Full export, one payment, not a subscription.</td>
+                <td>Included for the people Slack allows to run it. Turning JSON into Markdown is a separate step.</td>
+                <td>Nothing. The paste is incomplete for a long channel.</td>
+                <td>Zapier and Make have free tiers with limits. Ongoing automations often need a paid plan. A community plugin is free or paid, and it still needs the Slack app setup.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2 id="faq-title">Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>How do I export Slack to Obsidian without admin or OAuth?</summary>
+            <div class="answer"><p>Add Channel Export to Chrome, open the channel, DM, group DM, or thread at app.slack.com, and click Export. Choose Markdown, then drop the .md file into your Obsidian vault folder. Nothing is installed in the workspace. There is no Slack app, no OAuth token, and no admin approval. Markdown is free.</p></div>
+          </details>
+          <details>
+            <summary>Can I save a private Slack channel or DM to Obsidian?</summary>
+            <div class="answer"><p>Yes, if you can already open it. Channel Export works on public channels, private channels you belong to, 1:1 DMs, group DMs, and threads. Slack's native export on Free and Pro covers public channels only. Drop the Markdown file into the vault the same way as a public channel.</p></div>
+          </details>
+          <details>
+            <summary>Does the Obsidian note include Slack thread replies?</summary>
+            <div class="answer"><p>Yes, when you include thread replies in the Markdown export. Each reply sits under the message it answers. You can also export one thread from the thread panel and drop that file into the vault. A thread is usually a better size for one note than a whole channel. Markdown is free.</p></div>
+          </details>
+          <details>
+            <summary>Are Slack images and attachments kept in Obsidian?</summary>
+            <div class="answer"><p>In a free Markdown export, files are linked back to Slack. Those links open in Slack only while you still have access and the file is still there. Full export is a single $7 payment, not a subscription. It downloads the files and images into the export. Copy those downloaded files into the vault if you want them next to the note. You do not need Full export for the Markdown file.</p></div>
+          </details>
+          <details>
+            <summary>Does exporting Slack to Obsidian upload my messages?</summary>
+            <div class="answer"><p>No. The export runs in your browser, using your own Slack sign-in. We have no server that receives your messages. The file saves to your Downloads folder, and the extension collects no analytics or usage data. Obsidian only receives the file when you copy it into the vault yourself.</p></div>
+          </details>
+          <details>
+            <summary>Can I bulk-export several Slack channels into an Obsidian vault?</summary>
+            <div class="answer"><p>A free Markdown export saves one conversation at a time. Full export is a single $7 payment through ExtensionPay, not a subscription. It can export several conversations at once. Drop each .md file into the vault. Markdown stays free for a single conversation. The extension does not sync, and Obsidian does not stay in sync with Slack.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <h2 id="guides-title">More guides</h2>
+        <ul class="guide-links">
+          <li><a href="/export-slack-without-admin">How to export Slack messages without admin access</a></li>
+          <li><a href="/bulk-export-slack-channels">How to bulk export Slack channels</a></li>
+          <li><a href="/export-slack-dms">How to export Slack DMs and group DMs</a></li>
+          <li><a href="/export-slack-thread">How to export a Slack thread</a></li>
+          <li><a href="/export-slack-channel-to-csv">How to export a Slack channel to CSV</a></li>
+          <li><a href="/export-slack-to-excel">How to export Slack to Excel</a></li>
+          <li><a href="/export-slack-to-google-sheets">How to export Slack to Google Sheets</a></li>
+          <li><a href="/export-slack-to-notion">How to export Slack to Notion</a></li>
+          <li><a href="/export-slack-to-markdown">How to export Slack to Markdown</a></li>
+          <li><a href="/export-slack-to-google-docs">How to export Slack to Google Docs</a></li>
+          <li><a href="/export-slack-to-word">How to export a Slack conversation to Word</a></li>
+          <li><a href="/export-slack-to-html">How to export Slack to HTML</a></li>
+          <li><a href="/export-slack-to-pdf">How to export a Slack conversation to PDF</a></li>
+          <li><a href="/print-slack-conversation">How to print a Slack conversation</a></li>
+          <li><a href="/copy-slack-conversation">How to copy a Slack conversation</a></li>
+          <li><a href="/export-slack-connect-channel">How to export a Slack Connect channel</a></li>
+          <li><a href="/export-private-slack-channel">How to export a private Slack channel</a></li>
+          <li><a href="/save-slack-messages-free-plan">How to save Slack messages before the free plan's 90-day limit hides them</a></li>
+          <li><a href="/backup-slack-messages">How to back up Slack messages</a></li>
+          <li><a href="/export-slack-workspace-before-deleting">How to export a Slack workspace before deleting</a></li>
+          <li><a href="/export-slack-channel-before-archiving">How to export a Slack channel before archiving</a></li>
+          <li><a href="/save-slack-messages-before-leaving-job">How to save Slack messages before leaving a job</a></li>
+          <li><a href="/download-slack-files">How to download files from a Slack channel</a></li>
+          <li><a href="/export-slack-messages-for-hr-legal">How to export Slack messages for HR or a legal record</a></li>
+          <li><a href="/slack-export-tools">Slack export tools compared</a></li>
+          <li><a href="/migrate-slack-to-teams">How to migrate Slack to Microsoft Teams</a></li>
+          <li><a href="/export-slack-to-chatgpt">How to export Slack to ChatGPT</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Export the conversation to Markdown.</h2>
+        <a class="button button-manila" href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih" data-cws-link>Add to Chrome, free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Not affiliated with or endorsed by Slack Technologies, LLC. Slack is a trademark of Slack Technologies, LLC.</p>
+      <div class="footer-links">
+        <nav class="footer-guides" aria-label="Guides">
+          <span class="footer-label">Guides</span>
+          <a href="/guides">All guides</a>
+          <a href="/export-slack-without-admin">Export without admin</a>
+          <a href="/bulk-export-slack-channels">Bulk export channels</a>
+          <a href="/export-slack-dms">Export Slack DMs</a>
+          <a href="/export-slack-thread">Export a thread</a>
+          <a href="/export-slack-channel-to-csv">Export to CSV</a>
+          <a href="/export-slack-to-excel">Export to Excel</a>
+          <a href="/export-slack-to-google-sheets">Export to Google Sheets</a>
+          <a href="/export-slack-to-notion">Export to Notion</a>
+          <a href="/export-slack-to-markdown">Export to Markdown</a>
+          <a href="/export-slack-to-obsidian" aria-current="page">Export to Obsidian</a>
+          <a href="/export-slack-to-google-docs">Export to Google Docs</a>
+          <a href="/export-slack-to-word">Export to Word</a>
+          <a href="/export-slack-to-html">Export to HTML</a>
+          <a href="/export-slack-to-pdf">Export to PDF</a>
+          <a href="/print-slack-conversation">Print a conversation</a>
+          <a href="/copy-slack-conversation">Copy a conversation</a>
+          <a href="/export-slack-connect-channel">Export a Slack Connect channel</a>
+          <a href="/export-private-slack-channel">Export a private channel</a>
+          <a href="/save-slack-messages-free-plan">Save free-plan messages</a>
+          <a href="/backup-slack-messages">Back up Slack messages</a>
+          <a href="/export-slack-workspace-before-deleting">Export before deleting</a>
+          <a href="/export-slack-channel-before-archiving">Export before archiving</a>
+          <a href="/save-slack-messages-before-leaving-job">Save messages before leaving</a>
+          <a href="/download-slack-files">Download Slack files</a>
+          <a href="/export-slack-messages-for-hr-legal">Export for HR or legal</a>
+          <a href="/slack-export-tools">Compare export tools</a>
+          <a href="/migrate-slack-to-teams">Migrate Slack to Teams</a>
+          <a href="/export-slack-to-chatgpt">Export to ChatGPT</a>
+        </nav>
+        <nav class="footer-guides" aria-label="Tools">
+          <span class="footer-label">Tools</span>
+          <a href="/slack-export-viewer">Slack export viewer</a>
+        </nav>
+        <nav aria-label="Footer">
+          <a href="/privacy">Privacy policy</a>
+          <a href="https://chromewebstore.google.com/detail/channel-export-export-sla/dddkefnkidamdnikccdjfgmoeegpmkih" data-cws-link>Chrome Web Store</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script data-goatcounter="https://channelexport.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
