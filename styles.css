@@ -1295,6 +1295,20 @@ html:not(.js) .export-btn {
   flex: 1 1 14rem;
 }
 
+.viewer-date {
+  flex: 0 1 11rem;
+}
+
+.viewer-date input {
+  min-width: 10.5rem;
+}
+
+.msg-reactions {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
 .viewer-field select,
 .viewer-field input {
   width: 100%;
@@ -1511,7 +1525,9 @@ html:not(.js) .export-btn {
 
   .viewer-field select,
   .viewer-field input,
-  .viewer-search {
+  .viewer-search,
+  .viewer-date,
+  .viewer-date input {
     min-width: 0;
   }
 
