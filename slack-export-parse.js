@@ -154,6 +154,7 @@ export function parseSlackExport(input) {
         text: resolveText(rawText(raw), users, channelsById),
         thread_ts: asTs(raw.thread_ts),
         reply_count: asCount(raw.reply_count),
+        reactions: asReactions(raw.reactions),
       });
     }
 
@@ -209,10 +210,294 @@ export function toMarkdown(channel) {
     if (message.reply_count && message.reply_count !== "0") {
       lines.push(`*${message.reply_count} ${message.reply_count === "1" ? "reply" : "replies"}*`);
     }
+    const reactions = formatReactions(message.reactions);
+    if (reactions) lines.push(reactions);
     lines.push("");
   }
   return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;
 }
+
+export function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+export function toHtml(channel, messages, options = {}) {
+  const list = Array.isArray(messages) ? messages : (channel && channel.messages) || [];
+  const label = (channel && (channel.label || channel.name)) || "channel";
+  const title = options.title || `${label} transcript`;
+  const note = options.note || "Times are UTC. Open this file in a browser, then print (Ctrl+P or Cmd+P) and choose Save as PDF.";
+  const parts = [
+    "<!doctype html>",
+    '<html lang="en">',
+    "<head>",
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    `  <title>${escapeHtml(title)}</title>`,
+    "  <style>",
+    HTML_CSS,
+    "  </style>",
+    "</head>",
+    "<body>",
+    "  <article>",
+    `    <h1>${escapeHtml(label)}</h1>`,
+    `    <p class="note">${escapeHtml(note)}</p>`,
+  ];
+
+  let day = "";
+  for (const message of list) {
+    const nextDay = message.iso ? message.iso.slice(0, 10) : "Unknown date";
+    if (nextDay !== day) {
+      if (day) parts.push("    </section>");
+      parts.push(`    <section>`, `      <h2>${escapeHtml(nextDay)}</h2>`);
+      day = nextDay;
+    }
+    const reply = message.thread_ts && message.thread_ts !== message.ts;
+    const time = message.iso ? message.iso.slice(11, 16) : message.ts || "";
+    parts.push(`      <div class="${reply ? "msg is-reply" : "msg"}">`);
+    parts.push(
+      `        <p class="meta"><strong>${escapeHtml(message.user || "Unknown")}</strong> <time${
+        message.iso ? ` datetime="${escapeHtml(message.iso)}"` : ""
+      }>${escapeHtml(time)}</time>${reply ? ' <span class="thread">thread</span>' : ""}</p>`
+    );
+    const text = message.text ? escapeHtml(message.text).replaceAll("\n", "<br>") : '<span class="empty">(no text)</span>';
+    parts.push(`        <p class="text">${text}</p>`);
+    if (message.reply_count && message.reply_count !== "0") {
+      const count = String(message.reply_count);
+      parts.push(`        <p class="thread">${escapeHtml(count)} ${count === "1" ? "reply" : "replies"}</p>`);
+    }
+    const reactions = formatReactions(message.reactions);
+    if (reactions) parts.push(`        <p class="reactions">${escapeHtml(reactions)}</p>`);
+    parts.push("      </div>");
+  }
+  if (day) parts.push("    </section>");
+  if (!list.length) parts.push('    <p class="empty">No messages in this transcript.</p>');
+  parts.push(
+    '    <footer>Exported locally in browser with Channel Export Viewer (channelexport.app)</footer>',
+    "  </article>",
+    "</body>",
+    "</html>",
+    ""
+  );
+  return parts.join("\n");
+}
+
+export function calendarDate(iso, utc = false) {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  if (utc) return date.toISOString().slice(0, 10);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function messageInDateRange(iso, from, to, utc = false) {
+  const start = normalizeDateBound(from);
+  const end = normalizeDateBound(to);
+  if (!start && !end) return true;
+  const day = calendarDate(iso, utc);
+  if (!day) return false;
+  if (start && day < start) return false;
+  if (end && day > end) return false;
+  return true;
+}
+
+export function filterMessages(messages, options = {}) {
+  const query = String(options.query || "")
+    .trim()
+    .toLowerCase();
+  const from = options.from || "";
+  const to = options.to || "";
+  const utc = Boolean(options.utc);
+  return (messages || []).filter((message) => {
+    if (query) {
+      const haystack = message.search || `${message.user}\n${message.text}\n${message.iso}`.toLowerCase();
+      if (!haystack.includes(query)) return false;
+    }
+    return messageInDateRange(message.iso, from, to, utc);
+  });
+}
+
+export function sampleExportFiles() {
+  return SAMPLE_EXPORT.map((file) => ({ path: file.path, text: file.text }));
+}
+
+const HTML_CSS = `    :root { color-scheme: light; }
+    body { margin: 0; background: #f4f5f9; color: #0f1638; font: 16px/1.5 Georgia, "Times New Roman", serif; }
+    article { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; background: #fff; }
+    h1 { margin: 0 0 0.5rem; font: 700 1.75rem/1.2 system-ui, sans-serif; }
+    h2 { margin: 1.75rem 0 0.75rem; font: 700 1.05rem/1.3 system-ui, sans-serif; color: #2335d8; }
+    .note, .meta, .thread, .reactions, footer, .empty { font-family: system-ui, sans-serif; }
+    .note { margin: 0 0 1.25rem; color: #545b78; font-size: 0.9rem; }
+    .msg { margin: 0 0 1rem; padding: 0 0 0.85rem; border-bottom: 1px solid #d8dbe7; break-inside: avoid; }
+    .msg.is-reply { margin-left: 1rem; padding-left: 0.75rem; border-left: 2px solid #d8dbe7; }
+    .meta { margin: 0; font-size: 0.9rem; }
+    .meta time { color: #545b78; font-weight: 400; }
+    .text { margin: 0.25rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .thread, .reactions { margin: 0.3rem 0 0; color: #545b78; font-size: 0.85rem; }
+    .empty { color: #545b78; }
+    footer { margin-top: 2rem; padding-top: 0.85rem; border-top: 1px solid #d8dbe7; color: #545b78; font-size: 0.8rem; }
+    @media print {
+      body { background: #fff; }
+      article { max-width: none; padding: 0; }
+      a { color: inherit; text-decoration: none; }
+      .msg { break-inside: avoid; }
+    }`;
+
+const SAMPLE_EXPORT = [
+  {
+    path: "users.json",
+    text: JSON.stringify([
+      { id: "U101", name: "maya", profile: { display_name: "Maya Chen", real_name: "Maya Chen" } },
+      { id: "U102", name: "jordan", profile: { display_name: "Jordan Hale", real_name: "Jordan Hale" } },
+      { id: "U103", name: "samira", profile: { display_name: "Samira Okonkwo", real_name: "Samira Okonkwo" } },
+      { id: "U104", name: "luis", profile: { display_name: "Luis Ortega", real_name: "Luis Ortega" } },
+    ]),
+  },
+  {
+    path: "channels.json",
+    text: JSON.stringify([
+      { id: "C101", name: "product-launch", members: ["U101", "U102", "U103", "U104"] },
+      { id: "C102", name: "support-escalations", members: ["U101", "U103", "U104"] },
+    ]),
+  },
+  {
+    path: "product-launch/2024-03-12.json",
+    text: JSON.stringify([
+      {
+        type: "message",
+        user: "U101",
+        text: "Kickoff for the April launch. <@U102>, can you own the landing page?",
+        ts: "1710234000.000100",
+      },
+      {
+        type: "message",
+        user: "U102",
+        text: "On it. I'll post a draft this afternoon.",
+        ts: "1710234720.000200",
+      },
+      {
+        type: "message",
+        user: "U103",
+        text: "<@U101> the pricing table still says beta. I'll update it.",
+        ts: "1710235080.000300",
+        reactions: [{ name: "eyes", count: 1, users: ["U101"] }],
+      },
+      {
+        type: "message",
+        user: "U102",
+        text: "Draft is up: <https://example.com/launch-draft|launch draft>. Feedback welcome.",
+        ts: "1710252300.000400",
+        thread_ts: "1710252300.000400",
+        reply_count: 2,
+      },
+    ]),
+  },
+  {
+    path: "product-launch/2024-03-13.json",
+    text: JSON.stringify([
+      {
+        type: "message",
+        user: "U101",
+        text: "Looks good. Can we tighten the headline?",
+        ts: "1710324120.000500",
+        thread_ts: "1710252300.000400",
+      },
+      {
+        type: "message",
+        user: "U102",
+        text: "Updated. New headline is in the draft.",
+        ts: "1710325200.000600",
+        thread_ts: "1710252300.000400",
+        reactions: [{ name: "+1", count: 2, users: ["U101", "U103"] }],
+      },
+    ]),
+  },
+  {
+    path: "product-launch/2024-03-14.json",
+    text: JSON.stringify([
+      {
+        type: "message",
+        user: "U104",
+        text: "QA notes: checkout works on mobile. One issue with the coupon field.",
+        ts: "1710434400.000700",
+      },
+    ]),
+  },
+  {
+    path: "product-launch/2024-03-18.json",
+    text: JSON.stringify([
+      {
+        type: "message",
+        user: "U101",
+        text: "Launch is go for Tuesday. Thanks everyone.",
+        ts: "1710752400.000800",
+        reactions: [{ name: "tada", count: 3, users: ["U102", "U103", "U104"] }],
+      },
+    ]),
+  },
+  {
+    path: "support-escalations/2024-03-15.json",
+    text: JSON.stringify([
+      {
+        type: "message",
+        user: "U104",
+        text: "Customer Northwind can't export invoices. Ticket 1842.",
+        ts: "1710491400.000900",
+      },
+      {
+        type: "message",
+        user: "U103",
+        text: "I can reproduce. The CSV is missing tax columns.",
+        ts: "1710492240.001000",
+      },
+      {
+        type: "message",
+        user: "U101",
+        text: "<@U104> please keep them posted. I'll join the call.",
+        ts: "1710500700.001100",
+      },
+    ]),
+  },
+  {
+    path: "support-escalations/2024-03-16.json",
+    text: JSON.stringify([
+      {
+        type: "message",
+        user: "U104",
+        text: "Workaround shipped. Waiting on confirmation.",
+        ts: "1710594600.001200",
+        thread_ts: "1710594600.001200",
+        reply_count: 1,
+      },
+      {
+        type: "message",
+        user: "U103",
+        text: "They confirmed. Closing 1842.",
+        ts: "1710595320.001300",
+        thread_ts: "1710594600.001200",
+        reactions: [{ name: "white_check_mark", count: 1, users: ["U104"] }],
+      },
+    ]),
+  },
+  {
+    path: "support-escalations/2024-03-18.json",
+    text: JSON.stringify([
+      {
+        type: "message",
+        user: "U101",
+        text: "Adding this to the Friday support review. See <#C101>.",
+        ts: "1710753300.001400",
+      },
+    ]),
+  },
+];
 
 export function downloadName(channel, ext, filtered) {
   const raw = String((channel && (channel.label || channel.name)) || "channel").replace(/^#/, "");
@@ -421,6 +706,28 @@ function asCount(value) {
   if (typeof value === "number" && Number.isFinite(value)) return String(value);
   if (typeof value === "string" && value.trim()) return value.trim();
   return "";
+}
+
+function asReactions(value) {
+  if (!Array.isArray(value)) return [];
+  const reactions = [];
+  for (const item of value) {
+    if (!item || typeof item.name !== "string" || !item.name.trim()) continue;
+    const named = Number(item.count);
+    const count = Number.isFinite(named) && named > 0 ? named : Array.isArray(item.users) ? item.users.length : 1;
+    reactions.push({ name: item.name.trim(), count });
+  }
+  return reactions;
+}
+
+function formatReactions(reactions) {
+  if (!Array.isArray(reactions) || !reactions.length) return "";
+  return reactions.map((item) => `:${item.name}: ${item.count}`).join("  ");
+}
+
+function normalizeDateBound(value) {
+  const text = String(value || "").trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : "";
 }
 
 function tsNum(ts) {
