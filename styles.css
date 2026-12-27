@@ -226,6 +226,31 @@ a:hover {
   color: #c3c9ff;
 }
 
+.cws-trust {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.4rem;
+  max-width: 100%;
+  color: #c3c9ff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.cws-trust:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--manila);
+  text-decoration-thickness: 2.5px;
+}
+
+.cws-trust-stars {
+  color: var(--manila);
+  letter-spacing: 0.06em;
+}
+
 /* Buttons */
 
 .button {
