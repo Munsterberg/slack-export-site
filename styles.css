@@ -226,6 +226,39 @@ a:hover {
   color: #c3c9ff;
 }
 
+.cws-trust {
+  display: inline-block;
+  max-width: 100%;
+  color: #c3c9ff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.cws-trust:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--manila);
+  text-decoration-thickness: 2.5px;
+}
+
+.cws-trust-stars {
+  color: var(--manila);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.cws-trust-users {
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .cws-trust {
+    font-size: 0.8125rem;
+  }
+}
+
 /* Buttons */
 
 .button {
