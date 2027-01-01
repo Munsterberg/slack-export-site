@@ -1,4 +1,12 @@
-import { downloadName, parseSlackExport, toCsv, toMarkdown } from "./slack-export-parse.js";
+import {
+  downloadName,
+  filterMessages,
+  parseSlackExport,
+  sampleExportFiles,
+  toCsv,
+  toHtml,
+  toMarkdown,
+} from "./slack-export-parse.js";
 
 const PAGE = 100;
 const SOFT_BYTES = 250 * 1024 * 1024;
@@ -12,17 +20,22 @@ if (root) {
     drop: root.querySelector("[data-drop]"),
     fileInput: root.querySelector("[data-file]"),
     dirInput: root.querySelector("[data-dir]"),
+    sample: root.querySelector("[data-sample]"),
     status: root.querySelector("[data-status]"),
     error: root.querySelector("[data-error]"),
     warnings: root.querySelector("[data-warnings]"),
     app: root.querySelector("[data-app]"),
     channel: root.querySelector("[data-channel]"),
     search: root.querySelector("[data-search]"),
+    from: root.querySelector("[data-from]"),
+    to: root.querySelector("[data-to]"),
+    clear: root.querySelector("[data-clear]"),
     count: root.querySelector("[data-count]"),
     log: root.querySelector("[data-log]"),
     more: root.querySelector("[data-more]"),
     csv: root.querySelector("[data-csv]"),
     md: root.querySelector("[data-md]"),
+    html: root.querySelector("[data-html]"),
   };
 
   const state = {
@@ -30,6 +43,8 @@ if (root) {
     channels: [],
     index: 0,
     query: "",
+    from: "",
+    to: "",
     shown: PAGE,
     source: "",
   };
@@ -47,6 +62,12 @@ if (root) {
     dom.dirInput.value = "";
     if (files.length) openRecords(files.map(fileRecord));
   });
+
+  if (dom.sample) {
+    dom.sample.addEventListener("click", () => {
+      void openSample();
+    });
+  }
 
   const draggingFiles = (event) => [...(event.dataTransfer?.types || [])].includes("Files");
 
@@ -87,6 +108,27 @@ if (root) {
     }, 150);
   });
 
+  if (dom.from) {
+    dom.from.addEventListener("change", () => {
+      state.from = dom.from.value;
+      state.shown = PAGE;
+      render();
+    });
+  }
+  if (dom.to) {
+    dom.to.addEventListener("change", () => {
+      state.to = dom.to.value;
+      state.shown = PAGE;
+      render();
+    });
+  }
+  if (dom.clear) {
+    dom.clear.addEventListener("click", () => {
+      clearFilters();
+      render();
+    });
+  }
+
   dom.more.addEventListener("click", () => {
     state.shown += PAGE;
     render();
@@ -94,6 +136,7 @@ if (root) {
 
   dom.csv.addEventListener("click", () => download("csv"));
   dom.md.addEventListener("click", () => download("md"));
+  if (dom.html) dom.html.addEventListener("click", () => download("html"));
 
   function fileRecord(file) {
     const rel = file.webkitRelativePath ? file.webkitRelativePath : file.name;
@@ -259,25 +302,7 @@ if (root) {
         return;
       }
 
-      state.channels = result.channels;
-      state.index = 0;
-      state.query = "";
-      state.shown = PAGE;
-      state.source = sourceLabel(zipRecords, jsonRecords);
-      dom.search.value = "";
-      root.classList.add("is-loaded");
-      fillChannels();
-      ensureSearchKeys(current());
-      dom.app.hidden = false;
-      render();
-      const count = result.channels.reduce((sum, item) => sum + item.messages.length, 0);
-      const channelNoun = result.channels.length === 1 ? "channel" : "channels";
-      const messageNoun = count === 1 ? "message" : "messages";
-      const names = result.userCount
-        ? `Names resolved for ${result.userCount.toLocaleString("en")} ${result.userCount === 1 ? "person" : "people"}.`
-        : "Names are still user IDs because users.json was not in the file.";
-      setStatus(`Opened ${state.source}. ${result.channels.length.toLocaleString("en")} ${channelNoun}, ${count.toLocaleString("en")} ${messageNoun}. ${names}`);
-      showWarnings([...notes, ...result.warnings]);
+      applyParsed(result, sourceLabel(zipRecords, jsonRecords), notes);
       setBusy(false);
       dom.channel.focus({ preventScroll: true });
     } catch (error) {
@@ -285,6 +310,70 @@ if (root) {
       setBusy(false);
       showError(loadError(error));
     }
+  }
+
+  async function openSample() {
+    const generation = ++state.generation;
+    window.clearTimeout(searchTimer);
+    clearError();
+    setBusy(true);
+    root.classList.remove("is-loaded");
+    dom.app.hidden = true;
+    dom.warnings.hidden = true;
+    dom.warnings.replaceChildren();
+    setStatus("Loading the sample export…");
+    await paint();
+    if (generation !== state.generation) return;
+    const result = parseSlackExport(sampleExportFiles());
+    if (generation !== state.generation) return;
+    if (!result.ok) {
+      setBusy(false);
+      showError(result.error);
+      showWarnings(result.warnings);
+      return;
+    }
+    applyParsed(result, "the sample workspace", [
+      "This is sample data, not a file from your computer. Search, date filters, and downloads work the same way.",
+    ]);
+    setBusy(false);
+    dom.channel.focus({ preventScroll: true });
+  }
+
+  function applyParsed(result, source, notes) {
+    state.channels = result.channels;
+    state.index = 0;
+    state.shown = PAGE;
+    state.source = source;
+    clearFilters();
+    root.classList.add("is-loaded");
+    fillChannels();
+    ensureSearchKeys(current());
+    dom.app.hidden = false;
+    render();
+    const count = result.channels.reduce((sum, item) => sum + item.messages.length, 0);
+    const channelNoun = result.channels.length === 1 ? "channel" : "channels";
+    const messageNoun = count === 1 ? "message" : "messages";
+    const names = result.userCount
+      ? `Names resolved for ${result.userCount.toLocaleString("en")} ${result.userCount === 1 ? "person" : "people"}.`
+      : "Names are still user IDs because users.json was not in the file.";
+    setStatus(
+      `Opened ${state.source}. ${result.channels.length.toLocaleString("en")} ${channelNoun}, ${count.toLocaleString("en")} ${messageNoun}. ${names}`
+    );
+    showWarnings([...(notes || []), ...result.warnings]);
+  }
+
+  function clearFilters() {
+    state.query = "";
+    state.from = "";
+    state.to = "";
+    state.shown = PAGE;
+    if (dom.search) dom.search.value = "";
+    if (dom.from) dom.from.value = "";
+    if (dom.to) dom.to.value = "";
+  }
+
+  function filtersActive() {
+    return Boolean(state.query.trim() || state.from || state.to);
   }
 
   function fillChannels() {
@@ -308,15 +397,20 @@ if (root) {
   function ensureSearchKeys(channel) {
     if (!channel || channel.searchReady) return;
     for (const message of channel.messages) {
-      message.search = `${message.user}\n${message.text}\n${message.iso}`.toLowerCase();
+      const reactions = Array.isArray(message.reactions)
+        ? message.reactions.map((item) => item.name).join(" ")
+        : "";
+      message.search = `${message.user}\n${message.text}\n${message.iso}\n${reactions}`.toLowerCase();
     }
     channel.searchReady = true;
   }
 
   function matching(channel) {
-    const query = state.query.trim().toLowerCase();
-    if (!query) return channel.messages;
-    return channel.messages.filter((message) => message.search.includes(query));
+    return filterMessages(channel.messages, {
+      query: state.query,
+      from: state.from,
+      to: state.to,
+    });
   }
 
   function render() {
@@ -329,12 +423,14 @@ if (root) {
     dom.log.replaceChildren(fragment);
 
     const total = channel.messages.length;
-    const query = state.query.trim();
+    const filtered = filtersActive();
     if (!total) dom.count.textContent = "No messages in this channel.";
-    else if (query && all.length === 0) dom.count.textContent = "No messages match that search.";
-    else if (query) dom.count.textContent = `${all.length.toLocaleString("en")} of ${total.toLocaleString("en")} messages match. Downloads use the matches.`;
-    else if (state.shown < all.length) dom.count.textContent = `Showing ${slice.length.toLocaleString("en")} of ${total.toLocaleString("en")} messages.`;
-    else dom.count.textContent = total === 1 ? "1 message." : `${total.toLocaleString("en")} messages.`;
+    else if (filtered && all.length === 0) dom.count.textContent = "No messages match these filters.";
+    else if (filtered) {
+      dom.count.textContent = `${all.length.toLocaleString("en")} of ${total.toLocaleString("en")} messages match. Downloads use the matches.`;
+    } else if (state.shown < all.length) {
+      dom.count.textContent = `Showing ${slice.length.toLocaleString("en")} of ${total.toLocaleString("en")} messages.`;
+    } else dom.count.textContent = total === 1 ? "1 message." : `${total.toLocaleString("en")} messages.`;
 
     const more = state.shown < all.length;
     dom.more.hidden = !more;
@@ -342,11 +438,15 @@ if (root) {
       const left = all.length - state.shown;
       dom.more.textContent = `Show ${Math.min(PAGE, left).toLocaleString("en")} more`;
     }
+    if (dom.clear) dom.clear.hidden = !filtered;
     const canDownload = all.length > 0;
+    const suffix = filtered ? " (matches)" : "";
     dom.csv.disabled = !canDownload;
     dom.md.disabled = !canDownload;
-    dom.csv.textContent = query ? "Download CSV (matches)" : "Download CSV";
-    dom.md.textContent = query ? "Download Markdown (matches)" : "Download Markdown";
+    if (dom.html) dom.html.disabled = !canDownload;
+    dom.csv.textContent = `Download CSV${suffix}`;
+    dom.md.textContent = `Download Markdown${suffix}`;
+    if (dom.html) dom.html.textContent = `Download HTML${suffix}`;
   }
 
   function renderMessage(message) {
@@ -365,6 +465,15 @@ if (root) {
     } else if (reply) {
       item.append(el("p", "thread-link", "Thread reply"));
     }
+    if (Array.isArray(message.reactions) && message.reactions.length) {
+      item.append(
+        el(
+          "p",
+          "msg-reactions",
+          message.reactions.map((reaction) => `:${reaction.name}: ${reaction.count}`).join("  ")
+        )
+      );
+    }
     return item;
   }
 
@@ -373,11 +482,12 @@ if (root) {
     if (!channel) return;
     const messages = matching(channel);
     if (!messages.length) return;
-    const filtered = Boolean(state.query.trim());
+    const filtered = filtersActive();
     const view = filtered ? { ...channel, messages } : channel;
-    const text = ext === "csv" ? toCsv(view) : toMarkdown(view);
+    const text = ext === "csv" ? toCsv(view) : ext === "html" ? toHtml(view, messages) : toMarkdown(view);
     const name = downloadName(channel, ext, filtered);
-    const type = ext === "csv" ? "text/csv;charset=utf-8" : "text/markdown;charset=utf-8";
+    const type =
+      ext === "csv" ? "text/csv;charset=utf-8" : ext === "html" ? "text/html;charset=utf-8" : "text/markdown;charset=utf-8";
     const url = URL.createObjectURL(new Blob([text], { type }));
     const link = document.createElement("a");
     link.href = url;
@@ -539,6 +649,7 @@ if (root) {
     root.setAttribute("aria-busy", busy ? "true" : "false");
     dom.fileInput.disabled = busy;
     dom.dirInput.disabled = busy;
+    if (dom.sample) dom.sample.disabled = busy;
   }
 
   function paint() {

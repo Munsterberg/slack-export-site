@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slack export viewer: convert Slack export JSON to CSV | Channel Export</title>
-  <meta name="description" content="Open a Slack workspace export in your browser. Read channels, resolve names and mentions, and convert Slack export JSON to CSV or Markdown. Nothing is uploaded.">
+  <title>Slack export viewer: convert Slack export JSON to CSV, Markdown, or HTML | Channel Export</title>
+  <meta name="description" content="Open a Slack workspace export in your browser. Read channels, filter Slack export by date, and convert Slack export JSON to CSV, Markdown, or HTML/PDF. Nothing is uploaded.">
   <link rel="canonical" href="https://channelexport.app/slack-export-viewer">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#2335d8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Channel Export">
   <meta property="og:url" content="https://channelexport.app/slack-export-viewer">
-  <meta property="og:title" content="Slack export viewer: convert Slack export JSON to CSV">
-  <meta property="og:description" content="Open a Slack workspace export in your browser. Read channels, resolve names and mentions, and convert Slack export JSON to CSV or Markdown. Nothing is uploaded.">
+  <meta property="og:title" content="Slack export viewer: convert Slack export JSON to CSV, Markdown, or HTML">
+  <meta property="og:description" content="Open a Slack workspace export in your browser. Read channels, filter Slack export by date, and convert Slack export JSON to CSV, Markdown, or HTML/PDF. Nothing is uploaded.">
   <meta property="og:image" content="https://channelexport.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Channel Export: save Slack conversations to your computer. Nobody else gets a copy.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Slack export viewer: convert Slack export JSON to CSV">
-  <meta name="twitter:description" content="Open a Slack workspace export in your browser. Read channels, resolve names and mentions, and convert Slack export JSON to CSV or Markdown. Nothing is uploaded.">
+  <meta name="twitter:title" content="Slack export viewer: convert Slack export JSON to CSV, Markdown, or HTML">
+  <meta name="twitter:description" content="Open a Slack workspace export in your browser. Read channels, filter Slack export by date, and convert Slack export JSON to CSV, Markdown, or HTML/PDF. Nothing is uploaded.">
   <meta name="twitter:image" content="https://channelexport.app/og.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
@@ -33,6 +33,20 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebApplication",
+      "name": "Slack export viewer",
+      "url": "https://channelexport.app/slack-export-viewer",
+      "description": "Open a Slack workspace export in your browser. Read channels, filter Slack export by date, and convert Slack export JSON to CSV, Markdown, or HTML/PDF. Nothing is uploaded.",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -40,7 +54,7 @@
           "name": "Why is a Slack export JSON?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Slack writes each day of a channel as a JSON file of messages, and lists people in users.json. It is the workspace data export from Settings, then Import/Export, not a CSV. This viewer turns that JSON into a readable list, a CSV, or Markdown."
+            "text": "Slack writes each day of a channel as a JSON file of messages, and lists people in users.json. It is the workspace data export from Settings, then Import/Export, not a CSV. This viewer turns that JSON into a readable list, a CSV, Markdown, or a printable HTML file."
           }
         },
         {
@@ -56,7 +70,7 @@
           "name": "Does this page upload my export?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The ZIP or JSON is read in your browser. Messages are not sent to a server. Downloaded CSV and Markdown files go to your computer."
+            "text": "No. The ZIP or JSON is read in your browser. Messages are not sent to a server. Downloaded CSV, Markdown, and HTML files go to your computer."
           }
         },
         {
@@ -64,7 +78,23 @@
           "name": "How do I convert Slack export JSON to CSV?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Drop the export ZIP, or the dated JSON files from a channel folder. Pick the channel and choose Download CSV. Each message is a row: timestamp (ISO), user, text, thread_ts, and reply_count. User IDs are replaced with names when users.json is in the export, and <@U…> mentions are filled in."
+            "text": "Drop the export ZIP, or the dated JSON files from a channel folder. Pick the channel and choose Download CSV. Each message is a row: timestamp (ISO), user, text, thread_ts, and reply_count. User IDs are replaced with names when users.json is in the export, and <@U…> mentions are filled in. Search and the From and To dates limit both the list and the download."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I filter a Slack export by date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the export, pick a channel, and set From, To, or both. The dates are inclusive and use your local time zone. The message list and the CSV, Markdown, and HTML downloads use the same filters. Clear filters resets search and dates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert Slack export JSON to HTML or PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pick the channel and choose Download HTML. Open the file in a browser, then print it and choose Save as PDF. The HTML is a text transcript of the messages in the export. It does not include the original files or images."
           }
         },
         {
@@ -111,7 +141,7 @@
       <div class="wrap">
         <h1>Slack export viewer</h1>
         <div class="hero-row">
-          <p class="lede">Open the ZIP from Slack's workspace export, or the channel JSON inside it. Read the messages, then convert Slack export JSON to CSV or Markdown. The file stays in this browser.</p>
+          <p class="lede">Open the ZIP from Slack's workspace export, or the channel JSON inside it. Read the messages, filter Slack export by date, then convert Slack export JSON to CSV, Markdown, or HTML/PDF. The file stays in this browser.</p>
         </div>
       </div>
     </section>
@@ -132,6 +162,7 @@
                 Choose a folder
                 <input class="viewer-file" type="file" data-dir webkitdirectory directory multiple>
               </label>
+              <button class="viewer-btn secondary" type="button" data-sample>Try sample export</button>
             </div>
           </div>
           <p class="viewer-status" data-status role="status">Nothing is uploaded. Parsing runs in this tab.</p>
@@ -148,13 +179,23 @@
                 Search
                 <input type="search" data-search placeholder="User or message text" autocomplete="off">
               </label>
+              <label class="viewer-field viewer-date">
+                From
+                <input type="date" data-from>
+              </label>
+              <label class="viewer-field viewer-date">
+                To
+                <input type="date" data-to>
+              </label>
+              <button class="viewer-btn secondary" type="button" data-clear hidden>Clear filters</button>
               <button class="viewer-btn" type="button" data-csv>Download CSV</button>
               <button class="viewer-btn secondary" type="button" data-md>Download Markdown</button>
+              <button class="viewer-btn secondary" type="button" data-html>Download HTML</button>
             </div>
             <p class="viewer-count" data-count></p>
             <ol class="viewer-log" data-log></ol>
             <button class="viewer-btn secondary viewer-more" type="button" data-more hidden>Show more</button>
-            <p class="viewer-note">Times on screen use your time zone. CSV and Markdown timestamps are UTC. CSV columns: timestamp, user, text, thread_ts, reply_count.</p>
+            <p class="viewer-note">Times on screen use your time zone. From and To dates are inclusive and use your local time zone. CSV, Markdown, and HTML timestamps are UTC. CSV columns: timestamp, user, text, thread_ts, reply_count. Download HTML, then print the file and choose Save as PDF.</p>
           </div>
         </div>
         <noscript><p class="viewer-error">This tool needs JavaScript. It runs in your browser, and the export is not uploaded.</p></noscript>
@@ -163,16 +204,16 @@
 
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap guide-copy">
-        <h2 id="how-title">Convert Slack export JSON to CSV</h2>
+        <h2 id="how-title">Convert Slack export JSON to CSV, Markdown, or HTML</h2>
         <ol class="steps">
-          <li>In Slack, open workspace settings and choose Import/Export. Download the export. You need to be an owner or admin.</li>
+          <li>In Slack, open workspace settings and choose Import/Export. Download the export. You need to be an owner or admin. No ZIP on hand? Choose Try sample export.</li>
           <li>Drop the ZIP here, or unzip it and drop a channel folder of JSON files.</li>
-          <li>Pick a channel, search if you need to, and download CSV or Markdown.</li>
+          <li>Pick a channel, search or filter Slack export by date if you need to, and download CSV, Markdown, or HTML. Open the HTML file and print it to save a PDF.</li>
         </ol>
         <div class="prose">
           <p>Slack's own export is not a spreadsheet. The ZIP holds one folder per conversation. Each day of messages is a JSON file, and <code>users.json</code> lists people, so an ID such as <code>U0…</code> can be shown as a name. A mention is stored as <code>&lt;@U0…&gt;</code>. This Slack export viewer reads that structure and fills in the names.</p>
           <p>On Free and Pro plans, the export only includes public channels. Private channels and direct messages are left out. Including them takes a Business+ or Enterprise Grid workspace, and an owner or admin still has to run the export.</p>
-          <p>CSV has one row per message: timestamp in ISO format, user, text, <code>thread_ts</code>, and <code>reply_count</code>. Markdown is grouped by day. The file is parsed in this tab. It is not uploaded, and this tool does not set a cookie. The JSON is not a readable HTML archive. If you can still open the conversation in Slack, <a href="/export-slack-to-html">how to export Slack to HTML</a> covers the offline HTML ZIP in Full export.</p>
+          <p>CSV has one row per message: timestamp in ISO format, user, text, <code>thread_ts</code>, and <code>reply_count</code>. Markdown and HTML are grouped by day. From and To keep messages on those dates, inclusive, in your local time zone. The file is parsed in this tab. It is not uploaded, and this tool does not set a cookie. The HTML download is a printable transcript of the messages. It is not the offline HTML ZIP with files and images. If you can still open the conversation in Slack, <a href="/export-slack-to-html">how to export Slack to HTML</a> covers that archive in Full export.</p>
         </div>
       </div>
     </section>
@@ -195,7 +236,7 @@
         <div class="faq">
           <details>
             <summary>Why is a Slack export JSON?</summary>
-            <div class="answer"><p>Slack writes each day of a channel as a JSON file of messages, and lists people in <code>users.json</code>. It is the workspace data export from Settings, then Import/Export, not a CSV. This viewer turns that JSON into a readable list, a CSV, or Markdown.</p></div>
+            <div class="answer"><p>Slack writes each day of a channel as a JSON file of messages, and lists people in <code>users.json</code>. It is the workspace data export from Settings, then Import/Export, not a CSV. This viewer turns that JSON into a readable list, a CSV, Markdown, or a printable HTML file.</p></div>
           </details>
           <details>
             <summary>Why are private channels and DMs missing from my export?</summary>
@@ -203,11 +244,19 @@
           </details>
           <details>
             <summary>Does this page upload my export?</summary>
-            <div class="answer"><p>No. The ZIP or JSON is read in your browser. Messages are not sent to a server. Downloaded CSV and Markdown files go to your computer.</p></div>
+            <div class="answer"><p>No. The ZIP or JSON is read in your browser. Messages are not sent to a server. Downloaded CSV, Markdown, and HTML files go to your computer.</p></div>
           </details>
           <details>
             <summary>How do I convert Slack export JSON to CSV?</summary>
-            <div class="answer"><p>Drop the export ZIP, or the dated JSON files from a channel folder. Pick the channel and choose Download CSV. Each message is a row: timestamp (ISO), user, text, <code>thread_ts</code>, and <code>reply_count</code>. User IDs are replaced with names when <code>users.json</code> is in the export, and <code>&lt;@U…&gt;</code> mentions are filled in.</p></div>
+            <div class="answer"><p>Drop the export ZIP, or the dated JSON files from a channel folder. Pick the channel and choose Download CSV. Each message is a row: timestamp (ISO), user, text, <code>thread_ts</code>, and <code>reply_count</code>. User IDs are replaced with names when <code>users.json</code> is in the export, and <code>&lt;@U…&gt;</code> mentions are filled in. Search and the From and To dates limit both the list and the download.</p></div>
+          </details>
+          <details>
+            <summary>How do I filter a Slack export by date?</summary>
+            <div class="answer"><p>Open the export, pick a channel, and set From, To, or both. The dates are inclusive and use your local time zone. The message list and the CSV, Markdown, and HTML downloads use the same filters. Clear filters resets search and dates.</p></div>
+          </details>
+          <details>
+            <summary>How do I convert Slack export JSON to HTML or PDF?</summary>
+            <div class="answer"><p>Pick the channel and choose Download HTML. Open the file in a browser, then print it and choose Save as PDF. The HTML is a text transcript of the messages in the export. It does not include the original files or images.</p></div>
           </details>
           <details>
             <summary>What if the file is very large?</summary>

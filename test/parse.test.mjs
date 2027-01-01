@@ -3,7 +3,17 @@ import { createRequire } from "node:module";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { downloadName, parseSlackExport, slackTsToIso, toCsv, toMarkdown } from "../slack-export-parse.js";
+import {
+  downloadName,
+  escapeHtml,
+  filterMessages,
+  parseSlackExport,
+  sampleExportFiles,
+  slackTsToIso,
+  toCsv,
+  toHtml,
+  toMarkdown,
+} from "../slack-export-parse.js";
 
 const require = createRequire(import.meta.url);
 const fflate = require("../vendor/fflate.js");
@@ -197,4 +207,119 @@ test("keeps thousands of messages in timestamp order", () => {
   assert.equal(result.channels[0].messages[2999].text, "Message 2999");
   const csv = toCsv(result.channels[0]);
   assert.equal(csv.split("\r\n").length, 3002);
+});
+
+test("toHtml writes a printable document and escapes untrusted Slack text", () => {
+  const html = toHtml(
+    { label: '#general<script>alert(1)</script>' },
+    [
+      {
+        iso: "2024-03-01T08:00:00.000Z",
+        ts: "1709280000.000100",
+        user: 'Priya <img src=x onerror=alert(1)>',
+        text: 'Hello <script>alert("xss")</script> & friends\nsecond line',
+        thread_ts: "1709280000.000100",
+        reply_count: "1",
+        reactions: [{ name: "tada", count: 2 }],
+      },
+      {
+        iso: "2024-03-01T08:05:00.000Z",
+        ts: "1709280300.000200",
+        user: "Marcus Lee",
+        text: "Looks good",
+        thread_ts: "1709280000.000100",
+        reply_count: "",
+      },
+    ]
+  );
+
+  assert.match(html, /^<!doctype html>/i);
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /@media print/);
+  assert.match(html, /Exported locally in browser with Channel Export Viewer \(channelexport\.app\)/);
+  assert.match(html, /#general&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(html, /Priya &lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.match(html, /Hello &lt;script&gt;alert\(&quot;xss&quot;\)&lt;\/script&gt; &amp; friends<br>second line/);
+  assert.match(html, /:tada: 2/);
+  assert.match(html, /class="msg is-reply"/);
+  assert.equal(html.includes("<script>alert"), false);
+  assert.equal(html.includes("<img src=x"), false);
+  assert.equal(html.includes('onerror=alert(1)>'), false);
+  assert.equal(escapeHtml(`&<>"'`), "&amp;&lt;&gt;&quot;&#39;");
+  assert.equal(downloadName({ label: "#general" }, "html", true), "slack-general-filtered.html");
+});
+
+test("filters messages by search and inclusive local or UTC date range", () => {
+  const messages = [
+    { iso: "2024-03-12T09:00:00.000Z", user: "Maya Chen", text: "Kickoff", search: "maya chen\nkickoff\n2024-03-12t09:00:00.000z" },
+    { iso: "2024-03-13T10:02:00.000Z", user: "Jordan Hale", text: "Draft", search: "jordan hale\ndraft\n2024-03-13t10:02:00.000z" },
+    { iso: "2024-03-18T09:00:00.000Z", user: "Maya Chen", text: "Launch", search: "maya chen\nlaunch\n2024-03-18t09:00:00.000z" },
+  ];
+
+  assert.deepEqual(
+    filterMessages(messages, { from: "2024-03-12", to: "2024-03-13", utc: true }).map((item) => item.text),
+    ["Kickoff", "Draft"]
+  );
+  assert.deepEqual(
+    filterMessages(messages, { from: "2024-03-13", to: "2024-03-13", utc: true }).map((item) => item.text),
+    ["Draft"]
+  );
+  assert.deepEqual(
+    filterMessages(messages, { query: "maya", from: "2024-03-18", to: "2024-03-18", utc: true }).map((item) => item.text),
+    ["Launch"]
+  );
+  assert.equal(filterMessages(messages, { from: "2024-03-19", utc: true }).length, 0);
+  assert.equal(filterMessages(messages, { to: "2024-03-11", utc: true }).length, 0);
+
+  const previous = process.env.TZ;
+  process.env.TZ = "America/Los_Angeles";
+  try {
+    const lateUtc = [{ iso: "2024-03-13T06:30:00.000Z", user: "Maya", text: "late", search: "late" }];
+    assert.equal(filterMessages(lateUtc, { from: "2024-03-12", to: "2024-03-12" }).length, 1);
+    assert.equal(filterMessages(lateUtc, { from: "2024-03-13", to: "2024-03-13" }).length, 0);
+    assert.equal(filterMessages(lateUtc, { from: "2024-03-13", to: "2024-03-13", utc: true }).length, 1);
+  } finally {
+    if (previous == null) delete process.env.TZ;
+    else process.env.TZ = previous;
+  }
+});
+
+test("parses the built-in sample export used by Try sample export", () => {
+  const files = sampleExportFiles();
+  assert.ok(files.length >= 4);
+  const result = parseSlackExport(files);
+  assert.equal(result.ok, true);
+  assert.equal(result.userCount, 4);
+  assert.deepEqual(
+    result.channels.map((item) => item.label),
+    ["#product-launch", "#support-escalations"]
+  );
+
+  const launch = channel(result, "#product-launch");
+  const support = channel(result, "#support-escalations");
+  const total = launch.messages.length + support.messages.length;
+  assert.ok(total >= 12 && total <= 15, `expected 12-15 messages, got ${total}`);
+  assert.ok(launch.messages.some((message) => message.text.includes("@Jordan Hale")));
+  assert.ok(launch.messages.some((message) => message.reply_count === "2"));
+  assert.ok(launch.messages.some((message) => message.thread_ts && message.thread_ts !== message.ts));
+  assert.ok(launch.messages.some((message) => message.reactions.some((reaction) => reaction.name === "tada")));
+  assert.ok(support.messages.some((message) => message.text.includes("@Luis Ortega")));
+  assert.ok(support.messages.some((message) => /#product-launch/.test(message.text)));
+
+  const days = new Set([...launch.messages, ...support.messages].map((message) => message.iso.slice(0, 10)));
+  assert.ok(days.size >= 4);
+
+  const ranged = filterMessages(launch.messages, { from: "2024-03-12", to: "2024-03-13", utc: true });
+  assert.ok(ranged.length >= 4);
+  assert.ok(ranged.every((message) => message.iso.slice(0, 10) >= "2024-03-12" && message.iso.slice(0, 10) <= "2024-03-13"));
+
+  const html = toHtml(launch, ranged);
+  assert.match(html, /#product-launch/);
+  assert.match(html, /Jordan Hale/);
+  assert.equal(html.includes("<@U"), false);
+  const csv = toCsv({ ...launch, messages: ranged });
+  assert.match(csv, /Jordan Hale/);
+  const markdown = toMarkdown({ ...launch, messages: ranged });
+  assert.match(markdown, /## 2024-03-12/);
+  assert.equal(markdown.includes("## 2024-03-18"), false);
 });
